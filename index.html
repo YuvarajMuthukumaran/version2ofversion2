@@ -32,9 +32,9 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
-  <script src="/js/boot.js?v=560e28813a"></script>
-  <link rel="stylesheet" href="/css/site.css?v=7b1a93ba78">
-  <script defer src="/js/main.js?v=5defcfd0a5"></script>
+  <script src="/js/boot.js?v=5529856012"></script>
+  <link rel="stylesheet" href="/css/site.css?v=75b1d30267">
+  <script defer src="/js/main.js?v=0d419bfa37"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -134,7 +134,6 @@
 </section>
 
 <section class="story" id="consult" aria-labelledby="consult-t" data-story data-active="0">
-  <div class="st-amb" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
   <div class="wrap st-grid">
     <header class="st-head">
       <p class="eyebrow">Consultations</p>
@@ -143,48 +142,93 @@
     </header>
     <div class="st-stage">
       <div class="st-pin">
-        <div class="st-glow" aria-hidden="true"></div>
-        <div class="st-device">
-          <div class="phone st-phone"><div class="phone-screen">
-            <img class="st-shot is-active" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 320px, 210px" width="640" height="1436" decoding="async" alt="Find a doctor: an empty search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
-            <img class="st-shot" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="(min-width: 901px) 320px, 210px" width="640" height="1436" decoding="async" alt="Dr. Anu Yadav’s profile: Consultant Psychiatrist, 8 years of experience, the concerns she treats and an About Doctor section" aria-hidden="true">
-            <img class="st-shot" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="(min-width: 901px) 320px, 210px" width="640" height="1436" decoding="async" alt="Booking with Dr. Anu Yadav: consultation type, date, duration, available times and the Confirm and Pay button" aria-hidden="true">
-            <span class="st-lens" aria-hidden="true"></span>
-            <span class="st-tap" aria-hidden="true"></span>
-            <span class="st-sheen" aria-hidden="true"></span>
-          </div></div>
-          <span class="st-shadow" aria-hidden="true"></span>
-        </div>
-        <div class="st-float" aria-hidden="true">
-          <div class="fl fl-a" data-for="0"><svg class="ico"><use href="#i-search"/></svg><span>Search by name or department</span></div>
-          <div class="fl fl-b fl-seg" data-for="0"><span>Psychiatrists</span><span class="on">Psychology</span></div>
-          <div class="fl fl-a" data-for="1"><svg class="ico"><use href="#i-award"/></svg><span><b>Consultant Psychiatrist</b><small>Mood disorders · OCD · Psychotherapy</small></span></div>
-          <div class="fl fl-b fl-stat" data-for="1"><b>8 Years</b><small>Experience</small></div>
-          <div class="fl fl-a fl-seg" data-for="2"><span class="on"><svg class="ico"><use href="#i-video"/></svg>Video</span><span>Audio</span><span>In clinic</span></div>
-          <div class="fl fl-b fl-slot" data-for="2"><svg class="ico"><use href="#i-clock"/></svg><span><b>11:15 AM</b><small>Today · 15 min</small></span></div>
+        <div class="st-panel">
+          <nav class="st-tabs" aria-label="Consultation steps">
+            <a href="#st-c0" data-st-tab="0" aria-current="step"><b>01</b><span>Find</span></a>
+            <a href="#st-c1" data-st-tab="1"><b>02</b><span>Get to know</span></a>
+            <a href="#st-c2" data-st-tab="2"><b>03</b><span>Book</span></a>
+            <i class="st-tabs-ind" aria-hidden="true"></i>
+          </nav>
+          <div class="st-dev st-dev-main">
+            <div class="phone st-phone"><div class="phone-screen">
+              <img class="st-shot is-active" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: an empty search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
+              <img class="st-shot" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Dr. Anu Yadav’s profile: Consultant Psychiatrist, 8 years of experience, the concerns she treats and an About Doctor section" aria-hidden="true">
+              <img class="st-shot" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking with Dr. Anu Yadav: consultation type, date, duration, available times and the Confirm and Pay button" aria-hidden="true">
+
+            </div></div>
+            <div class="st-over" aria-hidden="true">
+              <i class="sk sk-pill" data-for="0" data-k="a"></i><span class="sp sp-pill" data-for="0" data-k="a"><img src="/media/consult/find-search.webp" srcset="/media/consult/find-search-half.webp 496w, /media/consult/find-search.webp 992w" sizes="(min-width: 901px) 420px, 300px" width="992" height="121" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk sk-pill" data-for="0" data-k="b"></i><span class="sp sp-pill" data-for="0" data-k="b"><img src="/media/consult/find-tabs.webp" srcset="/media/consult/find-tabs-half.webp 500w, /media/consult/find-tabs.webp 1000w" sizes="(min-width: 901px) 420px, 300px" width="1000" height="116" loading="lazy" decoding="async" alt=""><i class="sp-tap" style="--px:83%;--py:50%"></i></span>
+              <i class="sk" data-for="1" data-k="a"></i><span class="sp " data-for="1" data-k="a"><img src="/media/consult/prof-card.webp" srcset="/media/consult/prof-card-half.webp 485w, /media/consult/prof-card.webp 970w" sizes="(min-width: 901px) 420px, 300px" width="970" height="315" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk" data-for="1" data-k="b"></i><span class="sp " data-for="1" data-k="b"><img src="/media/consult/prof-stats.webp" srcset="/media/consult/prof-stats-half.webp 484w, /media/consult/prof-stats.webp 969w" sizes="(min-width: 901px) 420px, 300px" width="969" height="181" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk" data-for="2" data-k="a"></i><span class="sp " data-for="2" data-k="a"><img src="/media/consult/book-type.webp" srcset="/media/consult/book-type-half.webp 485w, /media/consult/book-type.webp 970w" sizes="(min-width: 901px) 420px, 300px" width="970" height="334" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk" data-for="2" data-k="b"></i><span class="sp " data-for="2" data-k="b"><img src="/media/consult/book-time.webp" srcset="/media/consult/book-time-half.webp 484w, /media/consult/book-time.webp 969w" sizes="(min-width: 901px) 420px, 300px" width="969" height="918" loading="lazy" decoding="async" alt=""><i class="sp-tap" style="--px:17%;--py:88%"></i></span>
+            </div>
+            <span class="st-shadow" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </div>
     <div class="st-chapters">
       <div class="st-rail" aria-hidden="true"><i></i></div>
-        <article class="st-ch is-on" data-ch="0" aria-labelledby="st-t0">
-          <p class="st-num" aria-hidden="true">01</p>
-          <p class="st-kicker">Find</p>
-          <h3 id="st-t0" class="st-title">Search by name or specialty.</h3>
-          <p class="st-body">Start from the full list of doctors, or narrow it to psychiatrists or psychology.</p>
-        </article>
-        <article class="st-ch" data-ch="1" aria-labelledby="st-t1">
-          <p class="st-num" aria-hidden="true">02</p>
-          <p class="st-kicker">Get to know</p>
-          <h3 id="st-t1" class="st-title">Explore a doctor’s profile.</h3>
-          <p class="st-body">Read about their training and approach, the concerns they treat and their years of experience.</p>
-        </article>
-        <article class="st-ch" data-ch="2" aria-labelledby="st-t2">
-          <p class="st-num" aria-hidden="true">03</p>
-          <p class="st-kicker">Book</p>
-          <h3 id="st-t2" class="st-title">Book a time that suits you.</h3>
-          <p class="st-body">Choose video, audio or in clinic, then a date, a length and an open slot.</p>
-        </article>
+      <article class="st-ch is-on" id="st-c0" data-ch="0" aria-labelledby="st-t0">
+        <p class="st-num" aria-hidden="true">01</p>
+        <p class="st-kicker">Find</p>
+        <h3 id="st-t0" class="st-title">Search by name or specialty.</h3>
+        <p class="st-body">Start from the full list of doctors, or narrow it to psychiatrists or psychology.</p>
+        <figure class="st-fig st-fig-0" data-rv>
+          <div class="st-dev">
+            <div class="phone st-phone"><div class="phone-screen">
+              <img class="st-fshot" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: an empty search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
+
+            </div></div>
+            <div class="st-over" aria-hidden="true">
+              <i class="sk sk-pill" data-for="0" data-k="a"></i><span class="sp sp-pill" data-for="0" data-k="a"><img src="/media/consult/find-search.webp" srcset="/media/consult/find-search-half.webp 496w, /media/consult/find-search.webp 992w" sizes="(min-width: 901px) 420px, 300px" width="992" height="121" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk sk-pill" data-for="0" data-k="b"></i><span class="sp sp-pill" data-for="0" data-k="b"><img src="/media/consult/find-tabs.webp" srcset="/media/consult/find-tabs-half.webp 500w, /media/consult/find-tabs.webp 1000w" sizes="(min-width: 901px) 420px, 300px" width="1000" height="116" loading="lazy" decoding="async" alt=""><i class="sp-tap" style="--px:83%;--py:50%"></i></span>
+            </div>
+          </div>
+        </figure>
+      </article>
+      <article class="st-ch" id="st-c1" data-ch="1" aria-labelledby="st-t1">
+        <p class="st-num" aria-hidden="true">02</p>
+        <p class="st-kicker">Get to know</p>
+        <h3 id="st-t1" class="st-title">Explore a doctor’s profile.</h3>
+        <p class="st-body">Read about their training and approach, the concerns they treat and their years of experience.</p>
+        <figure class="st-fig st-fig-1" data-rv>
+          <div class="st-dev">
+            <div class="phone st-phone"><div class="phone-screen">
+              <img class="st-fshot" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Dr. Anu Yadav’s profile: Consultant Psychiatrist, 8 years of experience, the concerns she treats and an About Doctor section">
+
+            </div></div>
+            <div class="st-over" aria-hidden="true">
+              <i class="sk" data-for="1" data-k="a"></i><span class="sp " data-for="1" data-k="a"><img src="/media/consult/prof-card.webp" srcset="/media/consult/prof-card-half.webp 485w, /media/consult/prof-card.webp 970w" sizes="(min-width: 901px) 420px, 300px" width="970" height="315" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk" data-for="1" data-k="b"></i><span class="sp " data-for="1" data-k="b"><img src="/media/consult/prof-stats.webp" srcset="/media/consult/prof-stats-half.webp 484w, /media/consult/prof-stats.webp 969w" sizes="(min-width: 901px) 420px, 300px" width="969" height="181" loading="lazy" decoding="async" alt=""></span>
+            </div>
+          </div>
+        </figure>
+      </article>
+      <article class="st-ch" id="st-c2" data-ch="2" aria-labelledby="st-t2">
+        <p class="st-num" aria-hidden="true">03</p>
+        <p class="st-kicker">Book</p>
+        <h3 id="st-t2" class="st-title">Book a time that suits you.</h3>
+        <p class="st-body">Choose video, audio or in clinic, then a date, a length and an open slot.</p>
+        <div class="st-book">
+          <a class="btn btn-primary st-book-btn" href="https://goravgupta.com/contactus/#book">Book a consultation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="st-book-alt" href="#download">Or book in the Tulasi app</a>
+        </div>
+        <figure class="st-fig st-fig-2" data-rv>
+          <div class="st-dev">
+            <div class="phone st-phone"><div class="phone-screen">
+              <img class="st-fshot" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="(min-width: 901px) 340px, 200px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking with Dr. Anu Yadav: consultation type, date, duration, available times and the Confirm and Pay button">
+
+            </div></div>
+            <div class="st-over" aria-hidden="true">
+              <i class="sk" data-for="2" data-k="a"></i><span class="sp " data-for="2" data-k="a"><img src="/media/consult/book-type.webp" srcset="/media/consult/book-type-half.webp 485w, /media/consult/book-type.webp 970w" sizes="(min-width: 901px) 420px, 300px" width="970" height="334" loading="lazy" decoding="async" alt=""></span>
+              <i class="sk" data-for="2" data-k="b"></i><span class="sp " data-for="2" data-k="b"><img src="/media/consult/book-time.webp" srcset="/media/consult/book-time-half.webp 484w, /media/consult/book-time.webp 969w" sizes="(min-width: 901px) 420px, 300px" width="969" height="918" loading="lazy" decoding="async" alt=""><i class="sp-tap" style="--px:17%;--py:88%"></i></span>
+            </div>
+          </div>
+        </figure>
+      </article>
     </div>
   </div>
   <div class="wrap st-end">
@@ -303,29 +347,134 @@
   </div>
 </section>
 
-<section class="sec" id="learn" aria-labelledby="learn-t">
+<section class="lj" id="learn" aria-labelledby="learn-t" data-lj>
   <div class="wrap">
-    <header class="sec-head" data-rv>
+    <header class="lj-intro" data-rv>
       <p class="eyebrow">Learning library</p>
-      <h2 id="learn-t" class="h2">Learning that fits your care.</h2>
-      <p class="sub">Explore topics matched to your mood, sessions and goals, and find resources your care team has shared with you.</p>
+      <h2 id="learn-t" class="lj-h">Learning that fits your care.</h2>
+      <p class="lj-lede">Explore topics matched to your mood, sessions and goals, and find resources your care team has shared with you.</p>
     </header>
-    <div class="lib-duo">
-      <figure class="lib-shot" data-rv>
-        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 901px) 260px, 230px" alt="The For you tab: resources from your care team, quick support exercises and resources chosen for you based on your mood, sessions and goals" width="640" height="1436" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Chosen for you</b>Picks based on your mood, sessions and goals, with resources from your care team at the top.</figcaption>
-      </figure>
-      <figure class="lib-shot" data-rv>
-        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-full.webp" srcset="/media/screens/lib-full-320.webp 320w, /media/screens/lib-full-480.webp 480w, /media/screens/lib-full.webp 640w" sizes="(min-width: 901px) 260px, 230px" alt="The full resource library filtered to Understanding Mental Health, listing articles on bipolar disorder, depression, mindfulness, OCD and more" width="640" height="1436" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Full library</b>Browse articles, audio, exercises and videos, and filter by topic or type.</figcaption>
-      </figure>
-      <article class="assess" data-rv aria-labelledby="as-t">
-        <p class="tag">Assessments</p>
-        <h3 id="as-t" class="h3">Well-known questionnaires, at your own pace.</h3>
-        <p>Short, standardised check-ins such as PHQ-9 and GAD-7 that your care team uses to follow how you’re doing.</p>
-        <p class="note-sm">An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</p>
-        <div class="assess-mini"><div class="phone"><div class="phone-screen"><img src="/media/screens/assess-list.webp" srcset="/media/screens/assess-list-320.webp 320w, /media/screens/assess-list-480.webp 480w, /media/screens/assess-list.webp 640w" sizes="180px" alt="The Assessments screen listing PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO) and more" width="640" height="1436" loading="lazy" decoding="async"></div></div></div>
-      </article>
+
+    <div class="lj-body">
+      <nav class="lj-rail" aria-label="In the learning library">
+        <div class="lj-stem" aria-hidden="true"><i></i></div>
+        <ol>
+          <li><a href="#lj-1" data-lj-link="0"><span>01</span>For you</a></li>
+          <li><a href="#lj-2" data-lj-link="1"><span>02</span>Full library</a></li>
+          <li><a href="#lj-3" data-lj-link="2"><span>03</span>Quick support</a></li>
+          <li><a href="#lj-4" data-lj-link="3"><span>04</span>Assessments</a></li>
+        </ol>
+      </nav>
+
+      <div class="lj-scenes">
+
+        <article class="lj-scene lj-s1" id="lj-1" data-lj-scene aria-labelledby="lj1-t">
+          <div class="lj-copy" data-rv>
+            <p class="lj-num" aria-hidden="true">01</p>
+            <p class="lj-kick">For you</p>
+            <h3 id="lj1-t" class="lj-t">Picked around your mood, sessions and goals.</h3>
+            <p class="lj-p">The For you tab opens with what your care team has shared with you, then suggests what to read or try next.</p>
+            <dl class="lj-parts">
+              <div><dt>From your care team</dt><dd>Resources your care team has shared with you</dd></div>
+              <div><dt>Quick support</dt><dd>Short exercises for a difficult moment</dd></div>
+              <div><dt>Chosen for you</dt><dd>Based on your mood, sessions and goals</dd></div>
+            </dl>
+          </div>
+          <figure class="lj-stage lj-stage-1" data-rv data-lift>
+            <div class="lj-halo" aria-hidden="true"></div>
+            <div class="lj-dev" data-depth="-.04">
+              <div class="phone lj-phone"><div class="phone-screen"><img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 901px) 276px, 220px" alt="The For you tab of the Learning Library: resources from your care team, quick support exercises and resources chosen for you" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+              <div class="lj-over">
+                <span class="lj-slot lj-slot-a" aria-hidden="true"></span>
+                <span class="lj-slot lj-slot-b" aria-hidden="true"></span>
+                <img class="lj-layer lj-layer-a" src="/media/learn/care-team.webp" srcset="/media/learn/care-team-half.webp 360w, /media/learn/care-team.webp 720w" sizes="(min-width: 901px) 300px, 230px" width="720" height="368" alt="From your care team: 4-7-8 Breathing, 19 seconds; 5-4-3-2-1 Grounding, 5 steps; Addiction and Its Effects, a 2 minute read" loading="lazy" decoding="async">
+                <img class="lj-layer lj-layer-b" src="/media/learn/chosen.webp" srcset="/media/learn/chosen-half.webp 360w, /media/learn/chosen.webp 720w" sizes="(min-width: 901px) 300px, 230px" width="720" height="396" alt="Chosen for you, based on your mood, sessions and goals: Thought Record, Progressive Muscle Relaxation and Worry Time" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption class="lj-cap">From the app: the For you tab, with two of its rows lifted out.</figcaption>
+          </figure>
+        </article>
+
+        <article class="lj-scene lj-s2" id="lj-2" data-lj-scene aria-labelledby="lj2-t">
+          <div class="lj-copy" data-rv>
+            <p class="lj-num" aria-hidden="true">02</p>
+            <p class="lj-kick">Full library</p>
+            <h3 id="lj2-t" class="lj-t">Videos, articles, audio and exercises about mental health.</h3>
+            <p class="lj-p">Browse the whole library and filter by topic, such as Understanding Mental Health or Coping, or by type.</p>
+            <div class="lj-seg" role="group" aria-label="Show titles from the library">
+              <button type="button" aria-pressed="true" data-lj-type="articles">Articles</button>
+              <button type="button" aria-pressed="false" data-lj-type="exercises">Exercises</button>
+            </div>
+          </div>
+          <div class="lj-index" data-rv>
+            <div class="lj-list" data-lj-list="articles">
+              <h4 class="lj-list-k">A few articles</h4>
+              <ol>
+                <li><span>Bipolar Disorder: Early Warning Signs</span><small>2 min read</small></li>
+                <li><span>Depression: Causes, Symptoms and Treatment</span><small>2 min read</small></li>
+                <li><span>Mindfulness for Beginners: Start With Five Minutes</span><small>1 min read</small></li>
+                <li><span>OCD: Understanding Obsessions and Compulsions</span><small>2 min read</small></li>
+                <li><span>Sleep and Mental Health: Why Rest Matters</span><small>1 min read</small></li>
+              </ol>
+            </div>
+            <div class="lj-list" data-lj-list="exercises">
+              <h4 class="lj-list-k">A few exercises</h4>
+              <ol>
+                <li><span>5-4-3-2-1 Grounding</span><small>5 steps</small></li>
+                <li><span>Body Scan</span><small>6 steps</small></li>
+                <li><span>Box Breathing</span><small>5 steps</small></li>
+                <li><span>Catch It, Check It, Change It</span><small>4 steps</small></li>
+                <li><span>Leaves on a Stream</span><small>5 steps</small></li>
+              </ol>
+            </div>
+            <div class="lj-win" data-depth=".06" data-pan>
+              <img data-lj-shot="articles" src="/media/learn/articles.webp" srcset="/media/learn/articles-half.webp 320w, /media/learn/articles.webp 640w" sizes="(min-width: 901px) 250px, 44vw" width="640" height="1227" alt="The library in the app, filtered to Understanding Mental Health and to articles" loading="lazy" decoding="async">
+              <img data-lj-shot="exercises" src="/media/learn/exercises.webp" srcset="/media/learn/exercises-half.webp 320w, /media/learn/exercises.webp 640w" sizes="(min-width: 901px) 250px, 44vw" width="640" height="723" alt="The exercises in the app’s library, each with its number of steps" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
+
+        <article class="lj-scene lj-s3" id="lj-3" data-lj-scene data-loop aria-labelledby="lj3-t">
+          <div class="lj-breath" data-rv>
+            <div class="lj-lens">
+              <span class="lj-ring" aria-hidden="true"></span>
+              <div class="lj-lens-in"><video muted loop playsinline preload="none" width="432" height="970" poster="/media/rec/breath.webp" data-play data-lj-breath aria-label="Silent recording of the app’s box-breathing exercise: breathe in, hold, breathe out and hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div>
+            </div>
+            <p class="lj-cue" aria-hidden="true"><span>Breathe in</span><span>Hold</span><span>Breathe out</span><span>Hold</span></p>
+          </div>
+          <div class="lj-copy" data-rv>
+            <p class="lj-num" aria-hidden="true">03</p>
+            <p class="lj-kick">Quick support</p>
+            <h3 id="lj3-t" class="lj-t">Short exercises for a difficult moment.</h3>
+            <ul class="lj-qs">
+              <li><b>5-4-3-2-1 Grounding</b><span>Come back to the present</span><small>2 min</small></li>
+              <li><b>Box Breathing</b><span>Calm your nervous system</span><small>3 min</small></li>
+              <li><b>Urge Surfing</b><span>Ride out cravings and urges</span><small>5 min</small></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lj-scene lj-s4" id="lj-4" data-lj-scene aria-labelledby="lj4-t">
+          <div class="lj-copy" data-rv>
+            <p class="lj-num" aria-hidden="true">04</p>
+            <p class="lj-kick">Assessments</p>
+            <h3 id="lj4-t" class="lj-t">Well-known questionnaires, at your own pace.</h3>
+            <p class="lj-p">Short, standardised check-ins such as PHQ-9 and GAD-7 that your care team uses to follow how you’re doing.</p>
+            <div class="lj-as">
+              <p><b>PHQ-9</b><small>9 questions · 2-3 min</small></p>
+              <p><b>GAD-7</b><small>7 questions · 1-2 min</small></p>
+            </div>
+            <p class="lj-also">Also in the app: Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10).</p>
+          </div>
+          <div class="lj-s4-side" data-rv>
+            <div class="lj-win lj-win-as" data-depth=".06" data-pan>
+              <img src="/media/learn/assess.webp" srcset="/media/learn/assess-half.webp 320w, /media/learn/assess.webp 640w" sizes="(min-width: 901px) 280px, 70vw" width="640" height="919" alt="Check in on your own, in the app: PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10)" loading="lazy" decoding="async">
+            </div>
+            <p class="lj-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
+          </div>
+        </article>
+
+      </div>
     </div>
   </div>
 </section>
