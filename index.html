@@ -33,7 +33,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
   <script src="/js/boot.js?v=5529856012"></script>
-  <link rel="stylesheet" href="/css/site.css?v=f08c67251b">
+  <link rel="stylesheet" href="/css/site.css?v=3de0f7c76a">
   <script defer src="/js/main.js?v=ebb3cc174e"></script>
 </head>
 <body>
@@ -352,45 +352,37 @@
       </div>
     </article>
 
-    <div class="lb-duo">
-      <article class="lb-card" data-rv data-loop aria-labelledby="lb-t2">
-        <div class="lb-copy">
-          <p class="tag">Full library</p>
-          <h3 id="lb-t2" class="lb-t">Videos, articles, audio and exercises about mental health.</h3>
-          <p class="lb-p">Browse the whole library and filter by topic, such as Understanding Mental Health or Coping, or by type.</p>
-          <ul class="lb-titles" data-st aria-label="A few articles from the library">
-            <li class="on"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>Bipolar Disorder: Early Warning Signs</span><small>2 min read</small></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>Depression: Causes, Symptoms and Treatment</span><small>2 min read</small></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>Mindfulness for Beginners: Start With Five Minutes</span><small>1 min read</small></li>
-          </ul>
-        </div>
-        <div class="lb-peek">
-          <div class="phone lb-phone"><div class="phone-screen">
-            <img src="/media/screens/lib-full.webp" srcset="/media/screens/lib-full-320.webp 320w, /media/screens/lib-full-480.webp 480w, /media/screens/lib-full.webp 640w" sizes="210px" width="640" height="1436" loading="lazy" decoding="async" alt="The library in the app, filtered to Understanding Mental Health and to articles">
-            <i class="lb-ring lb-r-full" aria-hidden="true"></i>
-          </div></div>
-        </div>
-      </article>
+    <div class="lx">
+      <div class="lx-col lx-lib" data-rv aria-labelledby="lb-t2">
+        <p class="tag lx-tag">Full library</p>
+        <h3 id="lb-t2" class="lx-h">Browse the full library.</h3>
+        <p class="lx-p">Find videos, articles, audio and exercises about mental health, by topic such as Understanding Mental Health or Coping, or by format.</p>
+        <ul class="lx-list" data-st aria-label="Three articles from the library">
+          <li><span>Bipolar Disorder: Early Warning Signs</span><small>2 min read</small></li>
+          <li><span>Depression: Causes, Symptoms and Treatment</span><small>2 min read</small></li>
+          <li><span>Mindfulness for Beginners: Start With Five Minutes</span><small>1 min read</small></li>
+        </ul>
+        <figure class="lx-shot lx-shot-lib">
+          <img src="/media/screens/crop-lib-filters.webp" width="572" height="162" loading="lazy" decoding="async" alt="The library’s filters in the app: topics such as Understanding Mental Health and Coping, and formats All, Article, Audio and Exercises">
+          <figcaption>Preview of the library filters in the app</figcaption>
+        </figure>
+      </div>
 
-      <article class="lb-card lb-as" data-rv data-loop aria-labelledby="lb-t3">
-        <div class="lb-copy">
-          <p class="tag">Assessments</p>
-          <h3 id="lb-t3" class="lb-t">Well-known questionnaires, at your own pace.</h3>
-          <p class="lb-p">Short, standardised check-ins such as PHQ-9 and GAD-7 that your care team uses to follow how you’re doing.</p>
-          <div class="lb-stats" data-st>
-            <p class="on"><b>PHQ-9</b><span>9 questions · 2-3 min</span></p>
-            <p><b>GAD-7</b><span>7 questions · 1-2 min</span></p>
-          </div>
-          <p class="lb-also"><b>Also in the app:</b> Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10).</p>
-          <p class="note lb-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
+      <div class="lx-col lx-as" data-rv aria-labelledby="lb-t3">
+        <p class="tag lx-tag">Assessments</p>
+        <h3 id="lb-t3" class="lx-h">Well-known questionnaires, at your own pace.</h3>
+        <p class="lx-p">Short, standardised check-ins your care team uses to follow how you’re doing.</p>
+        <div class="lx-pair" data-st>
+          <p><b>PHQ-9</b><span>9 questions</span><span>2-3 min</span></p>
+          <p><b>GAD-7</b><span>7 questions</span><span>1-2 min</span></p>
         </div>
-        <div class="lb-peek">
-          <div class="phone lb-phone"><div class="phone-screen">
-            <img src="/media/screens/assess-list.webp" srcset="/media/screens/assess-list-320.webp 320w, /media/screens/assess-list-480.webp 480w, /media/screens/assess-list.webp 640w" sizes="210px" width="640" height="1436" loading="lazy" decoding="async" alt="Check in on your own, in the app: PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10)">
-            <i class="lb-ring lb-r-as" aria-hidden="true"></i>
-          </div></div>
-        </div>
-      </article>
+        <p class="lx-also">Also in the app: Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10).</p>
+        <p class="lx-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
+        <figure class="lx-shot lx-shot-as">
+          <img src="/media/screens/crop-assess.webp" width="628" height="318" loading="lazy" decoding="async" alt="The Assessments screen in the app, with PHQ-9 (9 questions, 2-3 min) and GAD-7 (7 questions, 1-2 min) under Check in on your own">
+          <figcaption>Preview of the Assessments screen in the app</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
