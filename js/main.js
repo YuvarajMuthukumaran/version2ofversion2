@@ -246,6 +246,9 @@
     const pill = dm.querySelector('.dm-pill');
     const panel = dm.querySelector('#dm-screen');
     const BEATS = ['seq', 'b1', 'b2', 'b3', 'b4', 'b5'];
+    const side = { lib: dm.querySelector('.dm-sp-lib'), as: dm.querySelector('.dm-sp-as') };
+    const STEPS = ['s1', 's2', 's3', 'sd'];
+    const mark = (name, ...c) => { if (side[name]) side[name].classList.add(...c); };
     let timers = [];
     const clear = () => { timers.forEach(clearTimeout); timers = []; };
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -260,21 +263,22 @@
     const play = name => {
       const el = scenes[name];
       el.classList.remove(...BEATS);
-      if (!motion) { if (name === 'lib') place('umh', true); el.classList.add('b1', 'b2', 'b3', 'b4', 'b5'); return; }
+      Object.values(side).forEach(sp => sp && sp.classList.remove(...STEPS));
+      if (!motion) { if (name === 'lib') place('umh', true); el.classList.add('b1', 'b2', 'b3', 'b4', 'b5'); mark(name, ...STEPS); return; }
       el.classList.add('seq');
       if (name === 'lib') {
         place('all', true);
         at(80, () => el.classList.add('b1'));
-        at(520, () => place('umh'));
-        at(1050, () => el.classList.add('b2'));
-        at(1750, () => el.classList.add('b3'));
-        at(3200, () => el.classList.add('b4', 'b5'));
+        at(520, () => { place('umh'); mark('lib', 's1'); });
+        at(1050, () => { el.classList.add('b2'); mark('lib', 's2'); });
+        at(1750, () => { el.classList.add('b3'); mark('lib', 's3'); });
+        at(3200, () => { el.classList.add('b4', 'b5'); mark('lib', 'sd'); });
       } else {
         el.classList.add('b1');
         at(420, () => el.classList.add('b2'));
-        at(1150, () => el.classList.add('b3'));
-        at(2050, () => el.classList.add('b4'));
-        at(2950, () => el.classList.add('b5'));
+        at(1150, () => { el.classList.add('b3'); mark('as', 's1'); });
+        at(2050, () => { el.classList.add('b4'); mark('as', 's2'); });
+        at(2950, () => { el.classList.add('b5'); mark('as', 's3', 'sd'); });
       }
     };
     const set = name => {
