@@ -149,10 +149,12 @@
     videos.forEach(v => (paused ? v.pause() : playIfAllowed(v)));
   }));
 
-  // Booking: one phone, four moments. It plays through once when it comes into view (motion allowed),
-  // then rests on Confirm. The chapters, the arrow keys and a swipe on the phone move between moments,
-  // and the round button pauses, resumes or replays. Every change is a class change, so CSS transitions
-  // pick up from wherever they are and rapid clicks never stack.
+  // Booking: one phone, four moments, moved by the visitor's own scroll. With motion allowed, the section
+  // holds in place while the page scrolls past it: each stretch of scrolling moves Discover, Connect,
+  // Choose, Confirm (text, phone and tab together), scrolling back goes back, and after Confirm the page
+  // carries on. A tab, the arrow keys or a swipe on the phone scroll to that moment. With reduced motion
+  // the section stays in the flow and the tabs switch moments in place. Every change is a class change,
+  // so CSS transitions pick up from wherever they are.
   const bk2 = document.querySelector('[data-bk2]');
   if (bk2) {
     const go = $$('[data-bk2-go]', bk2);
@@ -160,17 +162,25 @@
     const seg = bk2.querySelector('.bk2-seg');
     const screen = bk2.querySelector('.bk2-screen');
     const phone = bk2.querySelector('.bk2-phone');
+    const track = bk2.querySelector('.bk2-scroll');
+    const pin = bk2.querySelector('.bk2-pin');
+    const wrap = bk2.querySelector('.bk2-wrap');
+    const stage = bk2.querySelector('.bk2-stage');
+    const nav = document.querySelector('.nav');
     const LABEL = [
       'Find a doctor in the app: a search field, filters for all doctors, psychiatrists and psychology, and a list of doctors',
       'A psychiatrist’s profile in the app: specialty, the concerns they treat, patients seen, years of experience and an About Doctor section',
       'Booking in the app: consultation type (video, audio or in clinic), a date, a duration and the available times',
       'Before you confirm: the consultation type, date, duration and time on one screen, with the Confirm button'
     ];
-    // Plays by itself and loops: Discover, Connect, Choose, Confirm, then back to Discover.
-    // A tab, a key or a swipe jumps to that scene and the loop carries on from there.
-    const DWELL = [3000, 3200, 3400, 3600];
-    let s = 0, timer = 0, seen = false, hold = false;
+    const N = go.length;
+    // Where each moment starts, as a share of the held scroll, and where a tab scrolls to. Confirm gets the
+    // longest stretch so it settles before the page moves on.
+    const AT = [.22, .47, .72];
+    const MID = [.06, .34, .6, .86];
+    let s = -1, lock = 0, navh = 0, run = 1;
     const show = k => {
+      if (k === s) return;
       s = k;
       bk2.dataset.s = k;
       seg.style.setProperty('--i', k);
@@ -178,32 +188,69 @@
       lines.forEach((el, i) => { el.classList.toggle('is-on', i === k); if (i === k) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
       screen.setAttribute('aria-label', LABEL[k]);
     };
-    const halt = () => clearTimeout(timer);
-    const auto = motion && 'IntersectionObserver' in window;
-    const schedule = extra => {
-      halt();
-      if (!auto) return;
-      timer = setTimeout(() => {
-        if (root.classList.contains('paused') || document.hidden || !seen || hold) { schedule(); return; }
-        show((s + 1) % go.length); schedule();
-      }, DWELL[s] + (extra || 0));
-    };
-    const pick = k => { show(k); schedule(1000); };
+    const pinned = motion && 'IntersectionObserver' in window && typeof CSS !== 'undefined' && CSS.supports('position', 'sticky');
+    let pick = k => show(k);
+    if (pinned) {
+      bk2.classList.add('pin');
+      const small = window.matchMedia('(max-width: 900px)');
+      // Size the phone so the words, the phone and the tabs always fit in the held screen together.
+      const fit = () => {
+        // On phones the header steps aside while the section holds, so the held screen gets the full height.
+        navh = small.matches || !nav ? 0 : Math.max(0, parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
+        bk2.style.setProperty('--navh', navh + 'px');
+        const max = small.matches ? Math.min(300, window.innerWidth * .7) : 312;
+        let pw = max;
+        for (let n = 0; n < 2; n++) {
+          bk2.style.setProperty('--pw', pw + 'px');
+          const room = pin.clientHeight - parseFloat(getComputedStyle(pin).paddingTop) - parseFloat(getComputedStyle(pin).paddingBottom);
+          const over = wrap.offsetHeight - room;
+          if (over <= 0 && n) break;
+          pw = Math.max(small.matches ? 118 : 150, Math.min(max, pw - over / 2.17));
+        }
+        bk2.style.setProperty('--pw', pw + 'px');
+        run = Math.max(1, track.offsetHeight - pin.offsetHeight);
+      };
+      let queued = false;
+      const frame = () => {
+        queued = false;
+        const r = track.getBoundingClientRect();
+        const d = navh - r.top;
+        root.classList.toggle('bk2-held', d > -pin.offsetHeight * .12 && d < run);
+        if (lock) return;
+        const f = d / run;
+        show(AT.filter(a => f >= a).length);
+      };
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+      let unlock = 0;
+      pick = k => {
+        show(k);
+        const top = window.scrollY + track.getBoundingClientRect().top - navh + MID[k] * run;
+        lock = 1;
+        clearTimeout(unlock);
+        const release = () => { lock = 0; frame(); };
+        unlock = setTimeout(release, 1200);
+        if ('onscrollend' in window) window.addEventListener('scrollend', () => { clearTimeout(unlock); unlock = setTimeout(release, 60); }, { once: true });
+        window.scrollTo({ top, behavior: 'smooth' });
+      };
+      const refit = () => { fit(); frame(); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', refit);
+      small.addEventListener('change', refit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+      refit();
+    }
     go.forEach((b, i) => b.addEventListener('click', () => pick(i)));
     seg.addEventListener('keydown', e => {
       const i = go.indexOf(document.activeElement);
       if (i < 0) return;
       let n = -1;
-      if (e.key === 'ArrowRight') n = Math.min(i + 1, go.length - 1);
+      if (e.key === 'ArrowRight') n = Math.min(i + 1, N - 1);
       else if (e.key === 'ArrowLeft') n = Math.max(i - 1, 0);
       else if (e.key === 'Home') n = 0;
-      else if (e.key === 'End') n = go.length - 1;
+      else if (e.key === 'End') n = N - 1;
       if (n < 0) return;
       e.preventDefault(); go[n].focus(); pick(n);
     });
-    // Keyboard users get time to read: the loop waits while focus is on the scene tabs.
-    seg.addEventListener('focusin', () => { hold = true; });
-    seg.addEventListener('focusout', () => { hold = false; });
     // Swipe on the phone: left for the next moment, right for the one before. Vertical scrolling stays native.
     let x0 = null, y0 = 0;
     phone.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
@@ -211,17 +258,15 @@
       if (x0 == null) return;
       const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
       if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      pick(Math.max(0, Math.min(go.length - 1, s + (dx < 0 ? 1 : -1))));
+      pick(Math.max(0, Math.min(N - 1, s + (dx < 0 ? 1 : -1))));
     });
     phone.addEventListener('pointercancel', () => { x0 = null; });
-    show(0);
-    if (auto) {
-      let first = true;
+    if (s < 0) show(0);
+    if (motion && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => {
-        seen = e.isIntersecting;
-        if (seen && first) { first = false; bk2.classList.add('in'); schedule(900); }
-      }), { threshold: .4 });
-      io.observe(bk2.querySelector('.bk2-stage'));
+        if (e.isIntersecting) { bk2.classList.add('in'); io.disconnect(); }
+      }), { threshold: .3 });
+      io.observe(stage);
     } else {
       bk2.classList.add('in');
     }
