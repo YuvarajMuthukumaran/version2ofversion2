@@ -19,6 +19,7 @@ Every screen and recording comes from the app itself, captured from a complete d
 
 - Static HTML, CSS and a small vanilla script (`js/main.js`): the menu, reveal on scroll, and recordings that play only while on screen.
 - Pause and resume: a button in Check-ins stops every loop and recording on the page. The breathing square takes its timing from the recording, so the two always show the same step.
+- Booking moves with scroll: the Consultations section holds in place while the page scrolls, and each stretch of scrolling moves Discover, Connect, Choose and Confirm. On phones the header and bottom bar step aside while it holds. With reduced motion the tabs switch moments in place instead.
 - Recordings ship as H.264 MP4 with a VP9 WebM fallback and WebP posters.
 
 ## Accessibility and fallbacks
