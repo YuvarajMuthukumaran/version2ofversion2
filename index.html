@@ -33,8 +33,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
   <script src="/js/boot.js?v=5529856012"></script>
-  <link rel="stylesheet" href="/css/site.css?v=35b366bb8f">
-  <script defer src="/js/main.js?v=0c3c523569"></script>
+  <link rel="stylesheet" href="/css/site.css?v=e99126acdf">
+  <script defer src="/js/main.js?v=b809947363"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -193,73 +193,89 @@
   </div>
 </section>
 
-<section class="sec bk" id="consult" aria-labelledby="consult-t" data-bk data-beat="0">
-  <div class="wrap">
-    <div class="bk-stage" data-rv>
-      <header class="bk-head">
-        <p class="eyebrow">Consultations</p>
-        <h2 id="consult-t" class="h2">Find someone you feel comfortable talking to.</h2>
-        <p class="sub">Psychiatrists and psychologists from Tulasi Healthcare, from the first search to a time that suits you.</p>
-      </header>
-      <div class="bk-scene">
-        <div class="bk-say">
-            <div class="bk-say-i is-on" data-bk-say="0">
-              <p class="bk-k">Discover</p>
-              <h3 class="bk-t">Search by name or specialty.</h3>
-              <p class="bk-p">See everyone, or narrow the list to psychiatrists or psychology.</p>
-            </div>
-            <div class="bk-say-i" data-bk-say="1" aria-hidden="true">
-              <p class="bk-k">Understand</p>
-              <h3 class="bk-t">Get to know them first.</h3>
-              <p class="bk-p">Read about their training, their approach and the concerns they treat.</p>
-            </div>
-            <div class="bk-say-i" data-bk-say="2" aria-hidden="true">
-              <p class="bk-k">Choose</p>
-              <h3 class="bk-t">Pick a time that suits you.</h3>
-              <p class="bk-p">Choose video, audio or in clinic, then a day, a length and an open slot.</p>
-            </div>
-            <div class="bk-say-i" data-bk-say="3" aria-hidden="true">
-              <p class="bk-k">Confirm</p>
-              <h3 class="bk-t">Confirm when you’re ready.</h3>
-              <p class="bk-p">Check the doctor, the type and the time, then confirm in the app.</p>
-            </div>
-        </div>
-        <div class="bk-dev">
-          <div class="bk-phone"><div class="bk-screen">
-            <img class="bk-shot is-on" data-bk-shot="0" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: a search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
-            <img class="bk-shot" data-bk-shot="1" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="A psychiatrist’s profile: their specialty, years of experience, the concerns they treat and an About Doctor section" aria-hidden="true">
-            <img class="bk-shot" data-bk-shot="2" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking a session: consultation type, date, duration, available times and the confirm button" aria-hidden="true">
-            <i class="bk-spot" aria-hidden="true"></i>
-          </div></div>
-        </div>
-        <div class="bk-fact" aria-hidden="true">
-            <p class="bk-fact-i is-on" data-bk-fact="0"><small>Filter by</small>All doctors, Psychiatrists, Psychology</p>
-            <p class="bk-fact-i" data-bk-fact="1"><small>On every profile</small>Experience, languages and the concerns they treat</p>
-            <p class="bk-fact-i" data-bk-fact="2"><small>Sessions</small>Video, audio or in clinic, 15 to 60 minutes</p>
-            <p class="bk-fact-i" data-bk-fact="3"><small>Before you confirm</small>Every detail of your booking on one screen</p>
-        </div>
+<section class="sec bk2" id="consult" aria-labelledby="consult-t" data-bk2 data-s="0">
+  <div class="bk2-air" aria-hidden="true"><i class="a0"></i><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <div class="wrap bk2-wrap">
+    <h2 id="consult-t" class="eyebrow bk2-eye">Consultations</h2>
+    <div class="bk2-lines">
+      <div class="bk2-line is-on" data-bk2-line="0">
+        <h3 class="bk2-h">Find someone you feel comfortable talking to.</h3>
+        <p class="bk2-p">Search psychiatrists and psychologists by name or specialty.</p>
       </div>
-      <div class="bk-steps" role="group" aria-label="Steps to book a consultation">
-          <button type="button" class="bk-go" data-bk-go="0" aria-pressed="true"><span class="bk-go-l">Discover</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="bk-go" data-bk-go="1" aria-pressed="false"><span class="bk-go-l">Understand</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="bk-go" data-bk-go="2" aria-pressed="false"><span class="bk-go-l">Choose</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="bk-go" data-bk-go="3" aria-pressed="false"><span class="bk-go-l">Confirm</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
+      <div class="bk2-line" data-bk2-line="1" aria-hidden="true">
+        <h3 class="bk2-h">Get to know them, first.</h3>
+        <p class="bk2-p">Read about their experience, their approach and the concerns they treat.</p>
       </div>
-      <div class="bk-cta">
-        <a class="btn bk-btn" href="https://goravgupta.com/contactus/#book">Book a consultation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="bk-alt" href="#download">Or book in the Tulasi app</a>
+      <div class="bk2-line" data-bk2-line="2" aria-hidden="true">
+        <h3 class="bk2-h">A time that works for you.</h3>
+        <p class="bk2-p">Video, audio or in clinic. Pick a day, a length and an open slot.</p>
+      </div>
+      <div class="bk2-line" data-bk2-line="3" aria-hidden="true">
+        <h3 class="bk2-h">Your next step, made simple.</h3>
+        <p class="bk2-p">Check every detail on one screen, then confirm in the app.</p>
       </div>
     </div>
-    <a class="call-card bk-call" href="tel:+918800000255" data-rv><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Not sure where to start?</b>Our care team can help you decide.</span><em>Call our care team</em></a>
+    <div class="bk2-stage">
+      <div class="bk2-dev">
+        <div class="phone bk2-phone">
+          <div class="phone-screen bk2-screen" role="img" aria-label="Find a doctor in the app: a search field, filters for all doctors, psychiatrists and psychology, and a list of doctors">
+            <img class="bk2-list" src="/media/screens/doc-list.webp" width="640" height="1436" alt="" decoding="async">
+            <div class="bk2-detail">
+              <img class="bk2-base" src="/media/screens/doc-book.webp" width="640" height="1436" alt="" decoding="async">
+              <div class="bk2-win"><div class="bk2-strip">
+                <div class="bk2-pane"><img src="/media/screens/doc-profile.webp" width="640" height="1436" alt="" decoding="async"></div>
+                <div class="bk2-pane"><img src="/media/screens/doc-book.webp" width="640" height="1436" alt="" decoding="async"></div>
+              </div></div>
+            </div>
+          </div>
+          <div class="bk2-lifts" aria-hidden="true">
+            <span class="bk2-lift k0"></span>
+            <span class="bk2-lift k1"></span>
+            <span class="bk2-lift k2"><span class="bk2-lift bk2-chip"></span></span>
+            <span class="bk2-lift k3"></span>
+          </div>
+        </div>
+        <i class="bk2-floor" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="bk2-bar">
+      <div class="bk2-ctrl">
+      <div class="bk2-seg" role="group" aria-label="Booking, one moment at a time">
+        <span class="bk2-thumb" aria-hidden="true"></span>
+        <button type="button" data-bk2-go="0" aria-pressed="true">Discover</button>
+        <button type="button" data-bk2-go="1" aria-pressed="false">Connect</button>
+        <button type="button" data-bk2-go="2" aria-pressed="false">Choose</button>
+        <button type="button" data-bk2-go="3" aria-pressed="false">Confirm</button>
+      </div>
+      <button type="button" class="bk2-play" data-bk2-play aria-label="Pause the walkthrough" hidden>
+        <svg class="pi-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg>
+        <svg class="pi-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z"/></svg>
+        <svg class="pi-again" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4.5V8h3.5"/></svg>
+      </button>
+    </div>
+      <a class="btn bk2-btn" href="https://goravgupta.com/contactus/#book">Book a consultation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="bk2-call">Not sure where to start? <a href="tel:+918800000255">Call our care team</a></p>
   </div>
 </section>
 
-<section class="sec sec-tint" id="care" aria-labelledby="care-t">
+<section class="sec" id="care" aria-labelledby="care-t">
   <div class="wrap care-grid">
-    <div class="care-vis">
-      <div class="phone care-phone"><div class="phone-screen">
-        <img src="/media/screens/perm.webp" srcset="/media/screens/perm-320.webp 320w, /media/screens/perm-480.webp 480w, /media/screens/perm.webp 640w" sizes="(min-width: 901px) 280px, 240px" alt="The caregiver permissions screen, where each kind of information can be switched between shared and private" width="640" height="1436" loading="lazy" decoding="async">
-      </div></div>
+    <div class="care-vis" data-loop aria-hidden="true">
+      <div class="orbit">
+        <div class="orbit-ring o1"></div>
+        <div class="orbit-ring o2"></div>
+        <div class="orbit-arm arm-a"><span class="node node-a"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+        <div class="orbit-arm arm-b"><span class="node node-b"><svg viewBox="0 0 24 24"><path d="M9 3v4a3 3 0 0 0 6 0V3M12 10v4a5 5 0 0 0 10 0v-2M22 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+        <div class="phone care-phone"><div class="phone-screen">
+          <img src="/media/screens/perm.webp" srcset="/media/screens/perm-320.webp 320w, /media/screens/perm-480.webp 480w, /media/screens/perm.webp 640w" sizes="(min-width: 901px) 270px, 220px" alt="" width="640" height="1436" loading="lazy" decoding="async">
+          <span class="sweep"></span>
+        </div></div>
+      </div>
+      <ul class="legend">
+        <li><span class="lg lg-a"></span><span><b>Someone you trust</b> sees only what you share</span></li>
+        <li><span class="lg lg-b"></span><span><b>Your care team</b> of psychiatrists and psychologists</span></li>
+      </ul>
     </div>
     <div class="care-copy" data-rv>
       <p class="eyebrow">Caregivers</p>

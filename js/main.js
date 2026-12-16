@@ -80,7 +80,7 @@
     const hero = document.querySelector('.hero');
     const copy = document.querySelector('.hero-copy');
     const vis = document.querySelector('.hero-visual');
-    const drifters = $$('.care-vis .phone');
+    const drifters = [];
     const small = window.matchMedia('(max-width: 900px)');
     let queued = false;
     const frame = () => {
@@ -149,52 +149,91 @@
     videos.forEach(v => (paused ? v.pause() : playIfAllowed(v)));
   }));
 
-  // Booking: one phone walks through the four moments of booking. It plays through once when the section is seen,
-  // a light moves to the part of the screen that matters, and the step buttons jump straight to any moment.
-  const bk = document.querySelector('[data-bk]');
-  if (bk) {
-    const go = $$('[data-bk-go]', bk);
-    const says = $$('[data-bk-say]', bk);
-    const facts = $$('[data-bk-fact]', bk);
-    const shots = $$('[data-bk-shot]', bk);
-    const SHOT = [0, 1, 2, 2];
-    const STEP = 3800;
-    let beat = 0, timer = 0, auto = false;
+  // Booking: one phone, four moments. It plays through once when it comes into view (motion allowed),
+  // then rests on Confirm. The chapters, the arrow keys and a swipe on the phone move between moments,
+  // and the round button pauses, resumes or replays. Every change is a class change, so CSS transitions
+  // pick up from wherever they are and rapid clicks never stack.
+  const bk2 = document.querySelector('[data-bk2]');
+  if (bk2) {
+    const go = $$('[data-bk2-go]', bk2);
+    const lines = $$('[data-bk2-line]', bk2);
+    const seg = bk2.querySelector('.bk2-seg');
+    const screen = bk2.querySelector('.bk2-screen');
+    const phone = bk2.querySelector('.bk2-phone');
+    const play = bk2.querySelector('[data-bk2-play]');
+    const LABEL = [
+      'Find a doctor in the app: a search field, filters for all doctors, psychiatrists and psychology, and a list of doctors',
+      'A psychiatrist’s profile in the app: specialty, the concerns they treat, patients seen, years of experience and an About Doctor section',
+      'Booking in the app: consultation type (video, audio or in clinic), a date, a duration and the available times',
+      'Before you confirm: the consultation type, date, duration and time on one screen, with the Confirm button'
+    ];
+    const DWELL = [4600, 4800, 5200];
+    let s = 0, timer = 0, mode = 'idle', seen = false;
+    const setMode = m => {
+      mode = m;
+      if (!play) return;
+      play.dataset.mode = m === 'idle' ? 'ended' : m;
+      play.setAttribute('aria-label', m === 'playing' ? 'Pause the walkthrough' : m === 'paused' ? 'Play the walkthrough' : 'Replay the walkthrough');
+    };
     const show = k => {
-      beat = k;
-      bk.dataset.beat = k;
-      go.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === k)); b.classList.toggle('done', i < k); });
-      says.forEach((el, i) => { el.classList.toggle('is-on', i === k); if (i === k) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
-      facts.forEach((el, i) => el.classList.toggle('is-on', i === k));
-      shots.forEach((img, i) => { const on = i === SHOT[k]; img.classList.toggle('is-on', on); if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true'); });
+      s = k;
+      bk2.dataset.s = k;
+      seg.style.setProperty('--i', k);
+      go.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      lines.forEach((el, i) => { el.classList.toggle('is-on', i === k); if (i === k) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
+      screen.setAttribute('aria-label', LABEL[k]);
     };
-    const stop = () => { auto = false; clearTimeout(timer); bk.classList.remove('auto'); };
-    const tick = () => {
-      if (!auto) return;
-      if (root.classList.contains('paused')) { timer = setTimeout(tick, 400); return; }
-      if (beat >= go.length - 1) { stop(); return; }
-      show(beat + 1);
-      bk.classList.remove('auto'); void bk.offsetWidth; bk.classList.add('auto');
-      timer = setTimeout(tick, STEP);
+    const halt = () => clearTimeout(timer);
+    const schedule = () => {
+      halt();
+      if (s >= go.length - 1) { setMode('ended'); return; }
+      timer = setTimeout(() => {
+        if (mode !== 'playing') return;
+        if (root.classList.contains('paused') || document.hidden || !seen) { schedule(); return; }
+        show(s + 1); schedule();
+      }, DWELL[s]);
     };
-    go.forEach(b => b.addEventListener('click', () => { stop(); show(+b.dataset.bkGo); }));
-    bk.addEventListener('keydown', e => {
+    const start = from => { setMode('playing'); if (from != null) show(from); schedule(); };
+    const pick = k => { halt(); show(k); setMode(k === go.length - 1 ? 'ended' : 'paused'); };
+    go.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    seg.addEventListener('keydown', e => {
       const i = go.indexOf(document.activeElement);
-      if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-      e.preventDefault();
-      const n = (i + (e.key === 'ArrowRight' ? 1 : go.length - 1)) % go.length;
-      go[n].focus(); stop(); show(n);
+      if (i < 0) return;
+      let n = -1;
+      if (e.key === 'ArrowRight') n = Math.min(i + 1, go.length - 1);
+      else if (e.key === 'ArrowLeft') n = Math.max(i - 1, 0);
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = go.length - 1;
+      if (n < 0) return;
+      e.preventDefault(); go[n].focus(); pick(n);
     });
-    shots.forEach(img => { img.loading = 'eager'; });
+    if (play) play.addEventListener('click', () => {
+      if (mode === 'playing') { halt(); setMode('paused'); }
+      else if (mode === 'paused') start();
+      else start(0);
+    });
+    // Swipe on the phone: left for the next moment, right for the one before. Vertical scrolling stays native.
+    let x0 = null, y0 = 0;
+    phone.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+    phone.addEventListener('pointerup', e => {
+      if (x0 == null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      pick(Math.max(0, Math.min(go.length - 1, s + (dx < 0 ? 1 : -1))));
+    });
+    phone.addEventListener('pointercancel', () => { x0 = null; });
     show(0);
     if (motion && 'IntersectionObserver' in window) {
+      if (play) play.hidden = false;
+      setMode('paused');
+      let first = true;
       const io = new IntersectionObserver(es => es.forEach(e => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        auto = true; bk.classList.add('auto');
-        timer = setTimeout(tick, STEP);
-      }), { threshold: .45 });
-      io.observe(bk.querySelector('.bk-dev'));
+        seen = e.isIntersecting;
+        if (seen && first) { first = false; bk2.classList.add('in'); timer = setTimeout(() => start(), 900); }
+      }), { threshold: .4 });
+      io.observe(bk2.querySelector('.bk2-stage'));
+    } else {
+      bk2.classList.add('in');
     }
   }
 })();
