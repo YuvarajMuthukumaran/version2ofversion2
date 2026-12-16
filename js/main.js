@@ -30,7 +30,7 @@
 
   // Headlines arrive word by word. The heading keeps its full text as its name.
   if (motion) {
-    $$('.h1[data-words], [data-rv] .h2, [data-rv] .h3, [data-rv].h2, [data-rv] .lj-h, [data-rv] .lj-t').forEach(h => {
+    $$('.h1[data-words], [data-rv] .h2, [data-rv] .h3, [data-rv].h2').forEach(h => {
       const label = h.textContent.replace(/\s+/g, ' ').trim();
       let i = 0;
       const frag = document.createDocumentFragment();
@@ -162,87 +162,57 @@
     videos.forEach(v => (paused ? v.pause() : playIfAllowed(v)));
   }));
 
-  // Consultations: the reader's scroll picks the step. On wide screens the pinned device follows it: the screen changes,
-  // and that step's close-ups lift out of it. --p (0 to 1) is how far through the steps the reader is; it drives the rail
-  // and a slight turn of the device. On phones each step has its own panel, whose close-ups lift once it is well in view.
-  const story = document.querySelector('[data-story]');
-  if (story) {
-    const chs = $$('.st-ch', story);
-    const shots = $$('.st-shot', story);
-    const pieces = $$('.st-dev-main .sp, .st-dev-main .sk', story);
-    const tabs = $$('[data-st-tab]', story);
-    const ind = story.querySelector('.st-tabs-ind');
-    const stage = story.querySelector('.st-stage');
+  // Consultations: on wide screens the card stays in place while the reader scrolls; how far they are through the
+  // track picks the step, opens its text, fills its bar and changes the screen. A step's title takes them straight to it.
+  // On phones each step is its own card, and its outline starts once the card is in view.
+  const cs = document.querySelector('[data-cs]');
+  if (cs) {
+    const steps = $$('.cs-step', cs);
+    const shots = $$('.cs-shot', cs);
+    const track = cs.querySelector('.cs-track');
+    const pin = cs.querySelector('.cs-pin');
+    const card = cs.querySelector('.cs-card');
     const narrow = window.matchMedia('(max-width: 900px)');
-    const calm = !motion;
-    let active = -1, queued = false, seen = false, live = !('IntersectionObserver' in window);
-    const place = () => {
-      const t = tabs[Math.max(0, active)];
-      if (!t || !ind) return;
-      ind.style.left = t.offsetLeft + 'px';
-      ind.style.width = t.offsetWidth + 'px';
-    };
-    const lift = () => pieces.forEach(sp => sp.classList.toggle('up', seen && +sp.dataset.for === active));
+    let active = -1, queued = false;
     const show = k => {
       if (k === active) return;
       active = k;
-      story.dataset.active = k;
-      chs.forEach((c, i) => c.classList.toggle('is-on', i === k));
+      cs.dataset.active = k;
+      steps.forEach((s, i) => s.classList.toggle('is-on', i === k));
       shots.forEach((img, i) => {
-        img.classList.toggle('is-active', i === k);
-        img.classList.toggle('is-past', i < k);
+        img.classList.toggle('is-on', i === k);
         if (i === k) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
       });
-      tabs.forEach((t, i) => { if (i === k) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-      place();
-      lift();
     };
-    const measure = () => {
+    const span = () => Math.max(1, track.offsetHeight - card.offsetHeight);
+    const frame = () => {
       queued = false;
       if (narrow.matches) return;
-      const vh = window.innerHeight;
-      // A step takes over once its middle passes 70% of the screen (about when its title reaches the middle)
-      let k = 0;
-      chs.forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.top + r.height / 2 < vh * .7) k = i; });
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const p = Math.min(1, Math.max(0, (top - track.getBoundingClientRect().top) / span()));
+      const k = Math.min(2, Math.floor(p * 3));
       show(k);
-      if (!seen) {
-        const r = stage.getBoundingClientRect();
-        if (r.top < vh * .55 && r.bottom > vh * .4) { seen = true; lift(); }
-      }
-      const mid = c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; };
-      const a = mid(chs[0]), z = mid(chs[chs.length - 1]);
-      const p = Math.min(1, Math.max(0, (vh * .55 - a) / Math.max(1, z - a)));
-      story.style.setProperty('--p', p.toFixed(4));
+      steps.forEach((s, i) => s.style.setProperty('--sp', i < k ? 1 : i > k ? 0 : Math.min(1, p * 3 - k).toFixed(4)));
     };
-    const ask = () => { if (live && !queued) { queued = true; requestAnimationFrame(measure); } };
-    if (!live) new IntersectionObserver(es => es.forEach(e => { live = e.isIntersecting; if (live) ask(); })).observe(story);
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
     window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', () => { place(); ask(); });
-    // Tabs: go to a step. Its middle lands a little above the centre of the screen, so it becomes the active step.
-    tabs.forEach(t => t.addEventListener('click', e => {
-      const c = chs[+t.dataset.stTab];
-      if (!c || narrow.matches) return;
-      e.preventDefault();
-      const r = c.getBoundingClientRect();
-      window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight * .5, behavior: calm ? 'auto' : 'smooth' });
-      c.querySelector('.st-title').setAttribute('tabindex', '-1');
-      c.querySelector('.st-title').focus({ preventScroll: true });
+    window.addEventListener('resize', ask);
+    $$('[data-cs-go]', cs).forEach(b => b.addEventListener('click', () => {
+      if (narrow.matches) return;
+      const k = +b.dataset.csGo;
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const y = window.scrollY + track.getBoundingClientRect().top - top + span() * (k + .5) / 3;
+      window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'instant' });
     }));
-    // Load the stage's screens and close-ups early on wide screens, so a change never waits on the network
-    const warm = () => { if (!narrow.matches) story.querySelectorAll('.st-dev-main img').forEach(img => { img.loading = 'eager'; }); };
+    // Desktop screens load with the section; the phone cards load as they come near
+    const warm = () => { if (!narrow.matches) shots.forEach(img => { img.loading = 'eager'; }); };
     warm();
-    narrow.addEventListener('change', () => { warm(); ask(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    // Phones: each step's close-ups lift once its panel is well in view
-    const figs = $$('.st-fig', story);
-    if (calm || !('IntersectionObserver' in window)) figs.forEach(f => f.classList.add('lift'));
-    else {
-      const fio = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('lift'); fio.unobserve(e.target); }
-      }), { threshold: .45 });
-      figs.forEach(f => fio.observe(f));
+    narrow.addEventListener && narrow.addEventListener('change', () => { warm(); ask(); });
+    if (motion && 'IntersectionObserver' in window) {
+      const lo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .35 });
+      $$('[data-cs-fig]', cs).forEach(f => lo.observe(f));
+      new IntersectionObserver(es => es.forEach(e => cs.classList.toggle('play', e.isIntersecting))).observe(track);
     }
-    if (calm) seen = true;
     show(0);
     ask();
   }
@@ -264,87 +234,5 @@
     breath.addEventListener('timeupdate', () => { if (breath.currentTime + .5 < last) sync(); last = breath.currentTime; });
   }
 
-
-  // Learning library: the index follows the reader, its stem fills with progress, a switch changes the titles and the
-  // screen beside them, lifted rows drift at their own depth, and screen windows scroll their capture as you read.
-  const lj = document.querySelector('[data-lj]');
-  if (lj) {
-    const scenes = $$('[data-lj-scene]', lj);
-    const links = $$('[data-lj-link]', lj);
-    const rail = lj.querySelector('.lj-rail');
-    const btns = $$('[data-lj-type]', lj);
-    const setType = t => {
-      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ljType === t)));
-      $$('[data-lj-list]', lj).forEach(l => {
-        const on = l.dataset.ljList === t;
-        l.classList.toggle('is-on', on);
-        if (on) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true');
-        Array.from(l.querySelectorAll('li')).forEach((li, i) => li.style.setProperty('--i', i));
-      });
-      $$('[data-lj-shot]', lj).forEach(img => {
-        const on = img.dataset.ljShot === t;
-        img.classList.toggle('is-on', on);
-        if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
-      });
-      ask();
-    };
-    btns.forEach(b => b.addEventListener('click', () => setType(b.dataset.ljType)));
-
-    const depth = motion && !root.classList.contains('lite') ? $$('[data-depth]', lj) : [];
-    const pans = motion ? $$('[data-pan]', lj) : [];
-    const lift = motion ? lj.querySelector('[data-lift]') : null;
-    let queued = false, active = -1;
-    const frame = () => {
-      queued = false;
-      const vh = window.innerHeight;
-      // Which scene the reader is in: the last one whose top has passed 55% of the screen
-      let k = 0;
-      scenes.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .55) k = i; });
-      if (k !== active) {
-        active = k;
-        links.forEach((a, i) => { a.classList.toggle('is-on', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      }
-      if (rail) {
-        const a = scenes[0].getBoundingClientRect(), z = scenes[scenes.length - 1].getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh * .55 - a.top) / Math.max(1, z.bottom - a.top - vh * .3)));
-        rail.style.setProperty('--lp', p.toFixed(4));
-      }
-      // For you: the two rows lift out of the screen as the scene comes up, and are fully out by mid-screen
-      if (lift) {
-        const r = lift.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh * .95 - r.top) / (vh * .6)));
-        lift.style.setProperty('--lp1', (p * p * (3 - 2 * p)).toFixed(4));
-      }
-      depth.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        el.style.translate = '0 ' + (((r.top + r.height / 2) - vh / 2) * -parseFloat(el.dataset.depth)).toFixed(1) + 'px';
-      });
-      pans.forEach(w => {
-        const r = w.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const img = w.querySelector('img.is-on') || w.querySelector('img');
-        const room = img.offsetHeight - w.clientHeight;
-        if (room <= 0) { img.style.setProperty('--pan', '0px'); return; }
-        const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .85)));
-        img.style.setProperty('--pan', (-room * p * .85).toFixed(1) + 'px');
-      });
-    };
-    function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    setType('articles');
-
-    // The breathing ring and cue take their start from the app's recording, so they always show the same step
-    const v = lj.querySelector('video[data-lj-breath]');
-    const s3 = v && v.closest('.lj-s3');
-    if (motion && v && s3) {
-      const sync = () => { s3.style.setProperty('--bt', (-v.currentTime).toFixed(3) + 's'); s3.classList.add('resync'); void s3.offsetWidth; s3.classList.remove('resync'); };
-      let last = 0;
-      v.addEventListener('playing', sync);
-      v.addEventListener('seeked', sync);
-      v.addEventListener('timeupdate', () => { if (v.currentTime + .5 < last) sync(); last = v.currentTime; });
-    }
-  }
 
 })();
