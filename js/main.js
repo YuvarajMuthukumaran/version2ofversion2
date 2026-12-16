@@ -217,8 +217,10 @@
         const d = navh - r.top;
         root.classList.toggle('bk2-held', d > -pin.offsetHeight * .12 && d < run);
         if (lock) return;
+        // A little give at each boundary, so a scroll that rests near one never flickers between two moments.
         const f = d / run;
-        show(AT.filter(a => f >= a).length);
+        const hi = AT.filter(a => f >= a + .03).length, lo = AT.filter(a => f >= a - .03).length;
+        show(s < hi ? hi : s > lo ? lo : s);
       };
       const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
       let unlock = 0;
@@ -232,9 +234,11 @@
         if ('onscrollend' in window) window.addEventListener('scrollend', () => { clearTimeout(unlock); unlock = setTimeout(release, 60); }, { once: true });
         window.scrollTo({ top, behavior: 'smooth' });
       };
-      const refit = () => { fit(); frame(); };
+      let lastW = 0;
+      const refit = () => { lastW = window.innerWidth; fit(); frame(); };
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', refit);
+      // Phone browsers resize the page as their address bar slides away; only a change of width resizes the phone.
+      window.addEventListener('resize', () => { if (window.innerWidth !== lastW) refit(); else onScroll(); });
       small.addEventListener('change', refit);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
       refit();

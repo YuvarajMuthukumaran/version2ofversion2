@@ -876,3 +876,27 @@ html.motion { scroll-behavior: smooth; }
   .bk2.pin .bk2-stage { margin-top: 14px; }
   .bk2.pin .bk2-bar { margin-top: 24px; }
 }
+
+/* Held booking, steady on phones: nothing tilts or slides while the page holds, and each change is short
+   enough to keep up with a quick flick, so moments never pile up on one another. */
+.bk2.pin .bk2-pin { will-change: transform; }
+.motion .bk2.pin[data-s] .bk2-phone { transform: none; transition: none; }
+.motion .bk2.pin.in .bk2-dev { transform: none; }
+.motion .bk2.pin .bk2-line { transition: visibility 0s .24s; }
+.motion .bk2.pin .bk2-line.is-on { transition: visibility 0s; }
+.motion .bk2.pin .bk2-line > *, .motion .bk2.pin .bk2-line:not(.is-on) > * { animation: none; transform: none; transition: opacity .2s ease; }
+.motion .bk2.pin .bk2-line:not(.is-on) > * { opacity: 0; }
+.motion .bk2.pin .bk2-line.is-on > * { animation: none; opacity: 1; transition: opacity .26s ease .06s; }
+.motion .bk2.pin .bk2-detail, .motion .bk2.pin[data-s="0"] .bk2-detail { transition: clip-path .42s var(--bk-io), opacity .18s ease; }
+.motion .bk2.pin .bk2-list { transition: transform .42s var(--bk-io); }
+.motion .bk2.pin .bk2-strip { transition: transform .45s var(--bk-io); }
+.motion .bk2.pin .bk2-lift:not(.bk2-chip) { transition: opacity .16s ease, transform .2s ease, box-shadow .2s ease; }
+.motion .bk2.pin[data-s="0"] .k0, .motion .bk2.pin[data-s="1"] .k1, .motion .bk2.pin[data-s="2"] .k2, .motion .bk2.pin[data-s="3"] .k3 { transition: opacity .16s linear .34s, transform .45s var(--bk-ease) .38s, box-shadow .45s ease .38s; }
+.motion .bk2.pin[data-s="2"] .bk2-chip { animation-delay: .6s; }
+.bk2.pin .bk2-air i { transition-duration: .5s; }
+.motion .bk2.pin .bk2-thumb { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.bk2.pin .bk2-seg button, .bk2.pin .bk2-seg button[aria-pressed="true"] { transition: color .14s ease .12s, -webkit-text-fill-color .14s ease .12s; }
+.motion .bk2.pin[data-s="3"] .bk2-btn { transition-delay: .15s; }
+@media (max-width: 900px) {
+  .bk2.pin .bk2-scroll { height: calc(100vh + 240vh); height: calc(100svh + 240svh); }
+}
