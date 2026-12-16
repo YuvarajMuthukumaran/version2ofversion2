@@ -168,7 +168,7 @@
     ];
     // Plays by itself and loops: Discover, Connect, Choose, Confirm, then back to Discover.
     // A tab, a key or a swipe jumps to that scene and the loop carries on from there.
-    const DWELL = [4600, 4800, 5200, 5600];
+    const DWELL = [3000, 3200, 3400, 3600];
     let s = 0, timer = 0, seen = false, hold = false;
     const show = k => {
       s = k;
@@ -188,7 +188,7 @@
         show((s + 1) % go.length); schedule();
       }, DWELL[s] + (extra || 0));
     };
-    const pick = k => { show(k); schedule(1600); };
+    const pick = k => { show(k); schedule(1000); };
     go.forEach((b, i) => b.addEventListener('click', () => pick(i)));
     seg.addEventListener('keydown', e => {
       const i = go.indexOf(document.activeElement);
