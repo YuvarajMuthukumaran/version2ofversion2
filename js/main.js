@@ -59,24 +59,11 @@
     $$('.perms .on').forEach(li => li.style.setProperty('--i', k++));
   }
 
-  // The journal line types itself once its card is seen
-  const typeLine = card => {
-    const t = card.querySelector('[data-type]');
-    if (!t || t.dataset.done) return;
-    t.dataset.done = '1';
-    const text = t.dataset.type;
-    t.textContent = '';
-    let n = 0;
-    const tick = () => { t.textContent = text.slice(0, ++n); if (n < text.length) setTimeout(tick, 48 + Math.random() * 60); };
-    setTimeout(tick, 900);
-  };
-
   // Reveals
   if (motion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
-      if (e.target.classList.contains('t-journal')) typeLine(e.target);
       io.unobserve(e.target);
     }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     $$('[data-rv], [data-st]').forEach(el => io.observe(el));
@@ -93,7 +80,7 @@
     const hero = document.querySelector('.hero');
     const copy = document.querySelector('.hero-copy');
     const vis = document.querySelector('.hero-visual');
-    const drifters = $$('.split-media .phone, .assess-media .phone, .sos-media .phone');
+    const drifters = $$('.care-vis .phone');
     const small = window.matchMedia('(max-width: 900px)');
     let queued = false;
     const frame = () => {
@@ -162,169 +149,52 @@
     videos.forEach(v => (paused ? v.pause() : playIfAllowed(v)));
   }));
 
-  // Consultations: on wide screens the card stays in place while the reader scrolls; how far they are through the
-  // track picks the step, opens its text, fills its bar and changes the screen. A step's title takes them straight to it.
-  // On phones each step is its own card, and its outline starts once the card is in view.
-  const cs = document.querySelector('[data-cs]');
-  if (cs) {
-    const steps = $$('.cs-step', cs);
-    const shots = $$('.cs-shot', cs);
-    const track = cs.querySelector('.cs-track');
-    const pin = cs.querySelector('.cs-pin');
-    const card = cs.querySelector('.cs-card');
-    const narrow = window.matchMedia('(max-width: 900px)');
-    let active = -1, queued = false;
+  // Booking: one phone walks through the four moments of booking. It plays through once when the section is seen,
+  // a light moves to the part of the screen that matters, and the step buttons jump straight to any moment.
+  const bk = document.querySelector('[data-bk]');
+  if (bk) {
+    const go = $$('[data-bk-go]', bk);
+    const says = $$('[data-bk-say]', bk);
+    const facts = $$('[data-bk-fact]', bk);
+    const shots = $$('[data-bk-shot]', bk);
+    const SHOT = [0, 1, 2, 2];
+    const STEP = 3800;
+    let beat = 0, timer = 0, auto = false;
     const show = k => {
-      if (k === active) return;
-      active = k;
-      cs.dataset.active = k;
-      steps.forEach((s, i) => s.classList.toggle('is-on', i === k));
-      shots.forEach((img, i) => {
-        img.classList.toggle('is-on', i === k);
-        if (i === k) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
-      });
+      beat = k;
+      bk.dataset.beat = k;
+      go.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === k)); b.classList.toggle('done', i < k); });
+      says.forEach((el, i) => { el.classList.toggle('is-on', i === k); if (i === k) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
+      facts.forEach((el, i) => el.classList.toggle('is-on', i === k));
+      shots.forEach((img, i) => { const on = i === SHOT[k]; img.classList.toggle('is-on', on); if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true'); });
     };
-    const span = () => Math.max(1, track.offsetHeight - card.offsetHeight);
-    const frame = () => {
-      queued = false;
-      if (narrow.matches) return;
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const p = Math.min(1, Math.max(0, (top - track.getBoundingClientRect().top) / span()));
-      const k = Math.min(2, Math.floor(p * 3));
-      show(k);
-      steps.forEach((s, i) => s.style.setProperty('--sp', i < k ? 1 : i > k ? 0 : Math.min(1, p * 3 - k).toFixed(4)));
+    const stop = () => { auto = false; clearTimeout(timer); bk.classList.remove('auto'); };
+    const tick = () => {
+      if (!auto) return;
+      if (root.classList.contains('paused')) { timer = setTimeout(tick, 400); return; }
+      if (beat >= go.length - 1) { stop(); return; }
+      show(beat + 1);
+      bk.classList.remove('auto'); void bk.offsetWidth; bk.classList.add('auto');
+      timer = setTimeout(tick, STEP);
     };
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    $$('[data-cs-go]', cs).forEach(b => b.addEventListener('click', () => {
-      if (narrow.matches) return;
-      const k = +b.dataset.csGo;
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const y = window.scrollY + track.getBoundingClientRect().top - top + span() * (k + .5) / 3;
-      window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'instant' });
-    }));
-    // Desktop screens load with the section; the phone cards load as they come near
-    const warm = () => { if (!narrow.matches) shots.forEach(img => { img.loading = 'eager'; }); };
-    warm();
-    narrow.addEventListener && narrow.addEventListener('change', () => { warm(); ask(); });
-    if (motion && 'IntersectionObserver' in window) {
-      const lo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .35 });
-      $$('[data-cs-fig]', cs).forEach(f => lo.observe(f));
-      new IntersectionObserver(es => es.forEach(e => cs.classList.toggle('play', e.isIntersecting))).observe(track);
-    }
-    show(0);
-    ask();
-  }
-
-  // Breathing: the recording is exactly one 16-second cycle. The square and its cue take their start time from the
-  // recording whenever it starts, resumes or loops, so the two never drift apart or cut in mid-breath.
-  const breath = document.querySelector('video[data-breath]');
-  const box = breath && breath.closest('.tool').querySelector('.g-box');
-  if (motion && breath && box) {
-    const sync = () => {
-      box.style.setProperty('--bt', (-breath.currentTime).toFixed(3) + 's');
-      box.classList.add('resync');
-      void box.offsetWidth;
-      box.classList.remove('resync');
-    };
-    let last = 0;
-    breath.addEventListener('playing', sync);
-    breath.addEventListener('seeked', sync);
-    breath.addEventListener('timeupdate', () => { if (breath.currentTime + .5 < last) sync(); last = breath.currentTime; });
-  }
-
-
-
-  // The phone demo: two scenes inside one phone. A tab swaps the scene at once and replays that scene's short sequence;
-  // the frame stays still while the screens slide, the tab indicator follows and the light behind the phone shifts.
-  const dm = document.getElementById('demo');
-  if (dm) {
-    const tabs = $$('[role="tab"]', dm);
-    const scenes = { lib: dm.querySelector('.dm-lib'), as: dm.querySelector('.dm-as') };
-    const topics = dm.querySelector('.dm-topics');
-    const pill = dm.querySelector('.dm-pill');
-    const panel = dm.querySelector('#dm-screen');
-    const BEATS = ['seq', 'b1', 'b2', 'b3', 'b4', 'b5'];
-    const side = { lib: dm.querySelector('.dm-sp-lib'), as: dm.querySelector('.dm-sp-as') };
-    const STEPS = ['s1', 's2', 's3', 'sd'];
-    const mark = (name, ...c) => { if (side[name]) side[name].classList.add(...c); };
-    let timers = [];
-    const clear = () => { timers.forEach(clearTimeout); timers = []; };
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const place = (key, still) => {
-      const c = topics.querySelector(`[data-c="${key}"]`);
-      if (still) pill.style.transition = 'none';
-      pill.style.setProperty('--px', c.offsetLeft + 'px');
-      pill.style.setProperty('--pw', c.offsetWidth + 'px');
-      topics.dataset.on = key;
-      if (still) { void pill.offsetWidth; pill.style.transition = ''; }
-    };
-    const play = name => {
-      const el = scenes[name];
-      el.classList.remove(...BEATS);
-      Object.values(side).forEach(sp => sp && sp.classList.remove(...STEPS));
-      if (!motion) { if (name === 'lib') place('umh', true); el.classList.add('b1', 'b2', 'b3', 'b4', 'b5'); mark(name, ...STEPS); return; }
-      el.classList.add('seq');
-      if (name === 'lib') {
-        place('all', true);
-        at(80, () => el.classList.add('b1'));
-        at(520, () => { place('umh'); mark('lib', 's1'); });
-        at(1050, () => { el.classList.add('b2'); mark('lib', 's2'); });
-        at(1750, () => { el.classList.add('b3'); mark('lib', 's3'); });
-        at(3200, () => { el.classList.add('b4', 'b5'); mark('lib', 'sd'); });
-      } else {
-        el.classList.add('b1');
-        at(420, () => el.classList.add('b2'));
-        at(1150, () => { el.classList.add('b3'); mark('as', 's1'); });
-        at(2050, () => { el.classList.add('b4'); mark('as', 's2'); });
-        at(2950, () => { el.classList.add('b5'); mark('as', 's3', 'sd'); });
-      }
-    };
-    const set = name => {
-      dm.dataset.scene = name;
-      tabs.forEach(t => {
-        const on = t.dataset.go === name;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (on) panel.setAttribute('aria-labelledby', t.id);
-      });
-      Object.entries(scenes).forEach(([k, el]) => { const on = k === name; el.setAttribute('aria-hidden', String(!on)); el.inert = !on; });
-    };
-    const go = name => {
-      clear();
-      dm.classList.add('live', 'lit');
-      set(name);
-      if (motion) { dm.classList.remove('dm-swept'); void dm.offsetWidth; dm.classList.add('dm-swept'); }
-      play(name);
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => go(t.dataset.go));
-      t.addEventListener('keydown', e => {
-        const k = e.key;
-        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
-        e.preventDefault();
-        const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-        tabs[n].focus();
-        go(tabs[n].dataset.go);
-      });
+    go.forEach(b => b.addEventListener('click', () => { stop(); show(+b.dataset.bkGo); }));
+    bk.addEventListener('keydown', e => {
+      const i = go.indexOf(document.activeElement);
+      if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      const n = (i + (e.key === 'ArrowRight' ? 1 : go.length - 1)) % go.length;
+      go[n].focus(); stop(); show(n);
     });
-    set('lib');
-    if (!motion) { dm.classList.add('live', 'lit'); play('lib'); }
-    else {
-      scenes.lib.classList.add('seq');
-      place('all', true);
-      const io = new IntersectionObserver(es => {
-        if (!es.some(e => e.isIntersecting)) return;
+    shots.forEach(img => { img.loading = 'eager'; });
+    show(0);
+    if (motion && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
         io.disconnect();
-        if (dm.classList.contains('live')) return;
-        dm.classList.add('live', 'dm-swept');
-        setTimeout(() => { if (!dm.classList.contains('lit')) { dm.classList.add('lit'); play('lib'); } }, 650);
-      }, { threshold: .3 });
-      io.observe(dm.querySelector('.dm-stage'));
+        auto = true; bk.classList.add('auto');
+        timer = setTimeout(tick, STEP);
+      }), { threshold: .45 });
+      io.observe(bk.querySelector('.bk-dev'));
     }
-    const replace = () => place(topics.dataset.on || 'umh', true);
-    window.addEventListener('resize', replace, { passive: true });
-    if (document.fonts) document.fonts.ready.then(replace);
   }
 })();

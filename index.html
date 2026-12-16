@@ -33,8 +33,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
   <script src="/js/boot.js?v=5529856012"></script>
-  <link rel="stylesheet" href="/css/site.css?v=2d3ac89b06">
-  <script defer src="/js/main.js?v=fc4065dd21"></script>
+  <link rel="stylesheet" href="/css/site.css?v=35b366bb8f">
+  <script defer src="/js/main.js?v=0c3c523569"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -130,113 +130,136 @@
     </div>
   </div>
   <ul class="hero-index" aria-label="What’s in the app">
+    <li><a href="#everyday"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Everyday tools</b><small>Mood, journal, sleep, breathing</small></span></a></li>
     <li><a href="#consult"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Consultations</b><small>Find, get to know and book a doctor</small></span></a></li>
     <li><a href="#care"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><b>Caregivers</b><small>Someone you trust, and SOS</small></span></a></li>
-    <li><a href="#everyday"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Check-ins</b><small>Mood, journal, sleep, breathing</small></span></a></li>
     <li><a href="#learn"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Learning</b><small>Your library and assessments</small></span></a></li>
   </ul>
   </div>
 </section>
 
-<section class="sec sec-tint cs" id="consult" aria-labelledby="consult-t" data-cs data-active="0">
+<section class="sec sec-tint ev" id="everyday" aria-labelledby="every-t">
   <div class="wrap">
-    <header class="sec-head" data-rv>
-      <p class="eyebrow">Consultations</p>
-      <h2 id="consult-t" class="h2">When you need to talk to someone.</h2>
-      <p class="sub">Find a psychiatrist or psychologist, get to know them and choose a time that works for you.</p>
-    </header>
-    <div class="cs-track">
-      <div class="cs-pin">
-        <div class="cs-card">
-          <div class="cs-side">
-            <ol class="cs-list">
-              <li class="cs-step is-on" data-cs-step="0">
-                <h3 class="cs-t" id="cs-t0"><button type="button" class="cs-go" data-cs-go="0" aria-controls="cs-media"><span class="cs-n" aria-hidden="true">1</span><span class="cs-tx"><small>Find</small>Search by name or specialty.</span></button></h3>
-                <div class="cs-more"><div>
-                  <p class="cs-p">Start from the full list of doctors, or narrow it to psychiatrists or psychology.</p>
-                  <span class="cs-bar" aria-hidden="true"><i></i></span>
-                </div></div>
-                <figure class="cs-fig" data-cs-fig>
-                  <div class="cs-dev">
-                    <div class="phone cs-phone"><div class="phone-screen">
-                      <img src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="260px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: an empty search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
-                      <i class="cs-ring cs-r0" aria-hidden="true"></i><i class="cs-tap cs-tap0" aria-hidden="true"></i>
-                    </div></div>
-                  </div>
-                </figure>
-              </li>
-              <li class="cs-step" data-cs-step="1">
-                <h3 class="cs-t" id="cs-t1"><button type="button" class="cs-go" data-cs-go="1" aria-controls="cs-media"><span class="cs-n" aria-hidden="true">2</span><span class="cs-tx"><small>Get to know</small>Explore a doctor’s profile.</span></button></h3>
-                <div class="cs-more"><div>
-                  <p class="cs-p">Read about their training and approach, the concerns they treat and their years of experience.</p>
-                  <span class="cs-bar" aria-hidden="true"><i></i></span>
-                </div></div>
-                <figure class="cs-fig" data-cs-fig>
-                  <div class="cs-dev">
-                    <div class="phone cs-phone"><div class="phone-screen">
-                      <img src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="260px" width="640" height="1436" decoding="async" loading="lazy" alt="Dr. Anu Yadav’s profile: Consultant Psychiatrist, 8 years of experience, the concerns she treats and an About Doctor section">
-                      <i class="cs-ring cs-r1" aria-hidden="true"></i>
-                    </div></div>
-                  </div>
-                </figure>
-              </li>
-              <li class="cs-step" data-cs-step="2">
-                <h3 class="cs-t" id="cs-t2"><button type="button" class="cs-go" data-cs-go="2" aria-controls="cs-media"><span class="cs-n" aria-hidden="true">3</span><span class="cs-tx"><small>Book</small>Book a time that suits you.</span></button></h3>
-                <div class="cs-more"><div>
-                  <p class="cs-p">Choose video, audio or in clinic, then a date, a length and an open slot.</p>
-                  <span class="cs-bar" aria-hidden="true"><i></i></span>
-                </div></div>
-                <figure class="cs-fig" data-cs-fig>
-                  <div class="cs-dev">
-                    <div class="phone cs-phone"><div class="phone-screen">
-                      <img src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="260px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking with Dr. Anu Yadav: consultation type, date, duration, available times and the Confirm and Pay button">
-                      <i class="cs-ring cs-r2" aria-hidden="true"></i><i class="cs-tap cs-tap2" aria-hidden="true"></i>
-                    </div></div>
-                  </div>
-                </figure>
-              </li>
-            </ol>
-            <div class="cs-book">
-              <a class="btn btn-primary" href="https://goravgupta.com/contactus/#book">Book a consultation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="link cs-alt" href="#download">Or book in the Tulasi app</a>
-            </div>
-          </div>
-          <div class="cs-media" id="cs-media">
-            <div class="cs-dev cs-dev-main">
-              <div class="phone cs-phone"><div class="phone-screen">
-                <img class="cs-shot is-on" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="320px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: an empty search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
-                <img class="cs-shot" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="320px" width="640" height="1436" decoding="async" loading="lazy" alt="Dr. Anu Yadav’s profile: Consultant Psychiatrist, 8 years of experience, the concerns she treats and an About Doctor section" aria-hidden="true">
-                <img class="cs-shot" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="320px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking with Dr. Anu Yadav: consultation type, date, duration, available times and the Confirm and Pay button" aria-hidden="true">
-                <i class="cs-ring cs-r0" aria-hidden="true"></i><i class="cs-tap cs-tap0" aria-hidden="true"></i>
-                <i class="cs-ring cs-r1" aria-hidden="true"></i>
-                <i class="cs-ring cs-r2" aria-hidden="true"></i><i class="cs-tap cs-tap2" aria-hidden="true"></i>
-              </div></div>
-            </div>
-          </div>
-        </div>
+    <header class="sec-head sec-head-row" data-rv>
+      <div>
+        <p class="eyebrow">Everyday wellness</p>
+        <h2 id="every-t" class="h2">Small, gentle tools for every day.</h2>
+        <p class="sub">Support that continues between sessions. Four simple check-ins, each a few taps away.</p>
       </div>
+      <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle><svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico i-resume" aria-hidden="true"><use href="#i-resume"/></svg><span>Pause animations</span></button>
+    </header>
+    <div class="tools" role="region" aria-label="Everyday tools, scroll sideways on small screens" tabindex="0">
+      <article class="tool t-mood" data-rv aria-labelledby="t1">
+        <div class="tool-copy">
+          <p class="tag">Check in</p>
+          <h3 id="t1" class="h3">How are you feeling today?</h3>
+          <p>Turn the dial from Deep low to Very active and save how you feel.</p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/mood.webp" data-play aria-label="Silent recording of the mood dial being turned in the app"><source src="/media/rec/mood.mp4" type="video/mp4"><source src="/media/rec/mood.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
+      <article class="tool t-journal" data-rv aria-labelledby="t2">
+        <div class="tool-copy">
+          <p class="tag">Journal</p>
+          <h3 id="t2" class="h3">Say it however you want.</h3>
+          <p>Type it, speak it, or leave it wordless. It doesn’t need to be tidy.</p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/write.webp" srcset="/media/screens/write-320.webp 320w, /media/screens/write-480.webp 480w, /media/screens/write.webp 640w" sizes="(min-width: 1101px) 216px, 220px" width="640" height="1436" alt="The journal screen, Say it however you want, with a written entry and buttons for voice, photo and drawing" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-sleep" data-rv aria-labelledby="t3">
+        <div class="tool-copy">
+          <p class="tag">Sleep</p>
+          <h3 id="t3" class="h3">How did you sleep?</h3>
+          <p>Log when you fell asleep and when you woke, right on the clock.</p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/sleep.webp" srcset="/media/screens/sleep-320.webp 320w, /media/screens/sleep-480.webp 480w, /media/screens/sleep.webp 640w" sizes="(min-width: 1101px) 216px, 220px" width="640" height="1436" alt="The sleep check-in: a clock with the moon at 10 PM and the sun at 8 AM, 10 hours of sleep" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-breath" data-rv aria-labelledby="t4">
+        <div class="tool-copy">
+          <p class="tag">Breathe</p>
+          <h3 id="t4" class="h3">Slow down.</h3>
+          <p>A guided box-breathing exercise: in, hold, out, hold, four counts each.</p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
     </div>
-    <a class="call-card cs-call" href="tel:+918800000255" data-rv><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Not sure where to start?</b>Our care team can help you decide.</span><em>Call our care team</em></a>
   </div>
 </section>
 
-<section class="sec" id="care" aria-labelledby="care-t">
-  <div class="wrap care-grid">
-    <div class="care-vis" data-loop aria-hidden="true">
-      <div class="orbit">
-        <div class="orbit-ring o1"></div>
-        <div class="orbit-ring o2"></div>
-        <div class="orbit-arm arm-a"><span class="node node-a"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-        <div class="orbit-arm arm-b"><span class="node node-b"><svg viewBox="0 0 24 24"><path d="M9 3v4a3 3 0 0 0 6 0V3M12 10v4a5 5 0 0 0 10 0v-2M22 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-        <div class="phone care-phone"><div class="phone-screen">
-          <img src="/media/screens/perm.webp" srcset="/media/screens/perm-320.webp 320w, /media/screens/perm-480.webp 480w, /media/screens/perm.webp 640w" sizes="(min-width: 901px) 270px, 220px" alt="" width="640" height="1436" loading="lazy" decoding="async">
-          <span class="sweep"></span>
-        </div></div>
+<section class="sec bk" id="consult" aria-labelledby="consult-t" data-bk data-beat="0">
+  <div class="wrap">
+    <div class="bk-stage" data-rv>
+      <header class="bk-head">
+        <p class="eyebrow">Consultations</p>
+        <h2 id="consult-t" class="h2">Find someone you feel comfortable talking to.</h2>
+        <p class="sub">Psychiatrists and psychologists from Tulasi Healthcare, from the first search to a time that suits you.</p>
+      </header>
+      <div class="bk-scene">
+        <div class="bk-say">
+            <div class="bk-say-i is-on" data-bk-say="0">
+              <p class="bk-k">Discover</p>
+              <h3 class="bk-t">Search by name or specialty.</h3>
+              <p class="bk-p">See everyone, or narrow the list to psychiatrists or psychology.</p>
+            </div>
+            <div class="bk-say-i" data-bk-say="1" aria-hidden="true">
+              <p class="bk-k">Understand</p>
+              <h3 class="bk-t">Get to know them first.</h3>
+              <p class="bk-p">Read about their training, their approach and the concerns they treat.</p>
+            </div>
+            <div class="bk-say-i" data-bk-say="2" aria-hidden="true">
+              <p class="bk-k">Choose</p>
+              <h3 class="bk-t">Pick a time that suits you.</h3>
+              <p class="bk-p">Choose video, audio or in clinic, then a day, a length and an open slot.</p>
+            </div>
+            <div class="bk-say-i" data-bk-say="3" aria-hidden="true">
+              <p class="bk-k">Confirm</p>
+              <h3 class="bk-t">Confirm when you’re ready.</h3>
+              <p class="bk-p">Check the doctor, the type and the time, then confirm in the app.</p>
+            </div>
+        </div>
+        <div class="bk-dev">
+          <div class="bk-phone"><div class="bk-screen">
+            <img class="bk-shot is-on" data-bk-shot="0" src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="Find a doctor: a search field, filters for all doctors, psychiatrists and psychology, and a list of clinical psychologists">
+            <img class="bk-shot" data-bk-shot="1" src="/media/screens/doc-profile.webp" srcset="/media/screens/doc-profile-320.webp 320w, /media/screens/doc-profile-480.webp 480w, /media/screens/doc-profile.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="A psychiatrist’s profile: their specialty, years of experience, the concerns they treat and an About Doctor section" aria-hidden="true">
+            <img class="bk-shot" data-bk-shot="2" src="/media/screens/doc-book.webp" srcset="/media/screens/doc-book-320.webp 320w, /media/screens/doc-book-480.webp 480w, /media/screens/doc-book.webp 640w" sizes="(min-width: 901px) 320px, 270px" width="640" height="1436" decoding="async" loading="lazy" alt="Booking a session: consultation type, date, duration, available times and the confirm button" aria-hidden="true">
+            <i class="bk-spot" aria-hidden="true"></i>
+          </div></div>
+        </div>
+        <div class="bk-fact" aria-hidden="true">
+            <p class="bk-fact-i is-on" data-bk-fact="0"><small>Filter by</small>All doctors, Psychiatrists, Psychology</p>
+            <p class="bk-fact-i" data-bk-fact="1"><small>On every profile</small>Experience, languages and the concerns they treat</p>
+            <p class="bk-fact-i" data-bk-fact="2"><small>Sessions</small>Video, audio or in clinic, 15 to 60 minutes</p>
+            <p class="bk-fact-i" data-bk-fact="3"><small>Before you confirm</small>Every detail of your booking on one screen</p>
+        </div>
       </div>
-      <ul class="legend">
-        <li><span class="lg lg-a"></span><span><b>Someone you trust</b> sees only what you share</span></li>
-        <li><span class="lg lg-b"></span><span><b>Your care team</b> of psychiatrists and psychologists</span></li>
-      </ul>
+      <div class="bk-steps" role="group" aria-label="Steps to book a consultation">
+          <button type="button" class="bk-go" data-bk-go="0" aria-pressed="true"><span class="bk-go-l">Discover</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" class="bk-go" data-bk-go="1" aria-pressed="false"><span class="bk-go-l">Understand</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" class="bk-go" data-bk-go="2" aria-pressed="false"><span class="bk-go-l">Choose</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
+          <button type="button" class="bk-go" data-bk-go="3" aria-pressed="false"><span class="bk-go-l">Confirm</span><span class="bk-bar" aria-hidden="true"><i></i></span></button>
+      </div>
+      <div class="bk-cta">
+        <a class="btn bk-btn" href="https://goravgupta.com/contactus/#book">Book a consultation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bk-alt" href="#download">Or book in the Tulasi app</a>
+      </div>
+    </div>
+    <a class="call-card bk-call" href="tel:+918800000255" data-rv><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Not sure where to start?</b>Our care team can help you decide.</span><em>Call our care team</em></a>
+  </div>
+</section>
+
+<section class="sec sec-tint" id="care" aria-labelledby="care-t">
+  <div class="wrap care-grid">
+    <div class="care-vis">
+      <div class="phone care-phone"><div class="phone-screen">
+        <img src="/media/screens/perm.webp" srcset="/media/screens/perm-320.webp 320w, /media/screens/perm-480.webp 480w, /media/screens/perm.webp 640w" sizes="(min-width: 901px) 280px, 240px" alt="The caregiver permissions screen, where each kind of information can be switched between shared and private" width="640" height="1436" loading="lazy" decoding="async">
+      </div></div>
     </div>
     <div class="care-copy" data-rv>
       <p class="eyebrow">Caregivers</p>
@@ -258,186 +281,33 @@
     </div>
   </div>
 </section>
-
-<section class="sec sec-tint" id="everyday" aria-labelledby="every-t">
-  <div class="wrap">
-    <header class="sec-head sec-head-row" data-rv>
-      <div>
-        <p class="eyebrow">Check-ins</p>
-        <h2 id="every-t" class="h2">Small, gentle tools for every day.</h2>
-        <p class="sub">Four simple ways to look after yourself between appointments, each a few taps away.</p>
-      </div>
-      <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle><svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico i-resume" aria-hidden="true"><use href="#i-resume"/></svg><span>Pause animations</span></button>
-    </header>
-    <div class="tools">
-      <article class="tool t-mood" data-rv data-loop aria-labelledby="t1">
-        <div class="tool-copy">
-          <p class="tag">Check in</p>
-          <h3 id="t1" class="h3">How are you feeling today?</h3>
-          <p>Turn the dial anywhere from Deep low to Very active, then save it, or choose Maybe Later.</p>
-          <svg class="glyph g-mood" viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round"><path pathLength="1" d="M20.2 96.4A80 80 0 0 1 32.2 59.6" stroke="#f07a73"/><path pathLength="1" d="M38.7 50.6A80 80 0 0 1 70.0 27.8" stroke="#f8a45c"/><path pathLength="1" d="M80.6 24.4A80 80 0 0 1 119.4 24.4" stroke="#f6cf4d"/><path pathLength="1" d="M130.0 27.8A80 80 0 0 1 161.3 50.6" stroke="#b5dc58"/><path pathLength="1" d="M167.8 59.6A80 80 0 0 1 179.8 96.4" stroke="#5fcd7d"/></g><g class="needle"><line x1="100" y1="102" x2="100" y2="46" stroke="#1d1747" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="102" r="10" fill="#1d1747"/></g></svg>
-        </div>
-        <div class="tool-media">
-          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/mood.webp" data-play aria-label="Silent recording of the mood dial being turned in the app"><source src="/media/rec/mood.mp4" type="video/mp4"><source src="/media/rec/mood.webm" type="video/webm"></video></div></div>
-        </div>
-      </article>
-      <article class="tool t-journal" data-rv data-loop aria-labelledby="t2">
-        <div class="tool-copy">
-          <p class="tag">Journal</p>
-          <h3 id="t2" class="h3">Say it however you want.</h3>
-          <p>Type it, speak it, or leave it wordless. Whatever’s on your mind, it doesn’t need to be tidy.</p>
-          <ul class="chips" aria-label="Ways to journal">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Voice</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>Photo</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Draw</li>
-          </ul>
-          <p class="typed" aria-hidden="true"><span data-type="I took a quiet walk today.">I took a quiet walk today.</span><i class="caret"></i></p>
-        </div>
-        <div class="tool-media">
-          <div class="phone"><div class="phone-screen"><img src="/media/screens/write.webp" srcset="/media/screens/write-320.webp 320w, /media/screens/write-480.webp 480w, /media/screens/write.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The journal screen, Say it however you want, with an entry that reads I took a quiet walk today and buttons for voice, photo and drawing" width="640" height="1436" loading="lazy" decoding="async"></div></div>
-        </div>
-      </article>
-      <article class="tool t-sleep" data-rv data-loop aria-labelledby="t3">
-        <div class="tool-copy">
-          <p class="tag">Sleep</p>
-          <h3 id="t3" class="h3">How did you sleep?</h3>
-          <p>Drag the moon and the sun around the clock to log when you fell asleep and when you woke.</p>
-          <svg class="glyph g-ring" viewBox="0 0 200 200" aria-hidden="true">
-            <defs><linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bf0"/><stop offset=".55" stop-color="#c3b5ff"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs>
-            <circle class="ring-track" cx="100" cy="100" r="84"/>
-            <g class="ring-ticks"><line x1="100" y1="30" x2="100" y2="40" transform="rotate(0 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(30 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(60 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(90 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(120 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(150 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(180 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(210 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(240 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(270 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(300 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(330 100 100)"/></g>
-            <circle class="ring-arc" cx="100" cy="100" r="84" pathLength="1" transform="rotate(-90 100 100)"/>
-            <g class="ring-moon"><circle cx="100" cy="16" r="13" fill="#2a1f78"/><path d="M104 8a9 9 0 1 0 6 13 7 7 0 0 1-6-13z" fill="#e9e4ff"/></g>
-            <g class="ring-sun"><circle cx="100" cy="16" r="15" fill="#f2b544" opacity=".22"/><circle cx="100" cy="16" r="8" fill="#ffd27a"/></g>
-          </svg>
-        </div>
-        <div class="tool-media">
-          <div class="phone"><div class="phone-screen"><img src="/media/screens/sleep.webp" srcset="/media/screens/sleep-320.webp 320w, /media/screens/sleep-480.webp 480w, /media/screens/sleep.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The sleep check-in: a clock with the moon at 10 PM and the sun at 8 AM, 10 hours of sleep" width="640" height="1436" loading="lazy" decoding="async"></div></div>
-        </div>
-      </article>
-      <article class="tool t-breath" data-rv data-loop aria-labelledby="t4">
-        <div class="tool-copy">
-          <p class="tag">Breathe</p>
-          <h3 id="t4" class="h3">Slow down.</h3>
-          <p>A guided box-breathing exercise for moments that feel too fast: in for four, hold for four, out for four, hold for four.</p>
-          <div class="glyph g-box" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="box-track" x="10" y="10" width="180" height="180" rx="30"/><rect class="box-run" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/><rect class="box-dot" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/></svg><p class="cue"><span>Breathe in</span><span>Hold</span><span>Breathe out</span><span>Hold</span></p></div>
-        </div>
-        <div class="tool-media">
-          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play data-breath aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec lb" id="learn" aria-labelledby="learn-t">
+<section class="sec learn" id="learn" aria-labelledby="learn-t">
   <div class="wrap">
     <header class="sec-head" data-rv>
       <p class="eyebrow">Learning library</p>
-      <h2 id="learn-t" class="h2">Learning that fits your care.</h2>
-      <p class="sub">Explore topics matched to your mood, sessions and goals, and find resources your care team has shared with you.</p>
+      <h2 id="learn-t" class="h2">Learn at your own pace.</h2>
+      <p class="sub">Resources matched to your mood, sessions and goals, and short assessments your care team uses to follow how you’re doing.</p>
     </header>
-
-    <article class="lb-main" data-rv data-loop aria-labelledby="lb-t1">
-      <div class="lb-copy">
-        <p class="tag">For you</p>
-        <h3 id="lb-t1" class="lb-t">Picked around your mood, sessions and goals.</h3>
-        <p class="lb-p">The For you tab opens with what your care team has shared with you, then suggests what to read or try next.</p>
-        <ol class="lb-rows">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><b>From your care team</b>Resources your care team has shared with you</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span><b>Quick support</b>Short exercises for a difficult moment, such as 5-4-3-2-1 Grounding, Box Breathing and Urge Surfing</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Chosen for you</b>Based on your mood, sessions and goals</span></li>
-        </ol>
-      </div>
-      <div class="lb-media">
-        <div class="phone lb-phone"><div class="phone-screen">
-          <img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 901px) 300px, 250px" width="640" height="1436" loading="lazy" decoding="async" alt="The For you tab of the Learning Library: resources from your care team, quick support exercises and resources chosen for you">
-          <i class="lb-ring lb-r-main" aria-hidden="true"></i>
-        </div></div>
-      </div>
-    </article>
-
-    <div class="dm" id="demo" data-scene="lib">
-      <div class="dm-stage">
-        <div class="dm-light" aria-hidden="true"><i class="dm-g1"></i><i class="dm-g2"></i><i class="dm-sweep"></i></div>
-        <div class="dm-copy">
-          <p class="dm-eye">Inside the app</p>
-          <h3 class="dm-h">Read, listen and check in.</h3>
-          <p class="dm-p">Browse the whole library, or take a short questionnaire your care team uses to follow how you’re doing.</p>
-          <div class="dm-tabs" role="tablist" aria-label="Choose a screen to preview">
-            <i class="dm-ind" aria-hidden="true"></i>
-            <button type="button" role="tab" id="dm-tab-lib" aria-controls="dm-screen" aria-selected="true" data-go="lib">Library</button>
-            <button type="button" role="tab" id="dm-tab-as" aria-controls="dm-screen" aria-selected="false" tabindex="-1" data-go="as">Assessments</button>
-          </div>
-          <p class="dm-cap" aria-live="polite"><span data-for="lib">Videos, articles, audio and exercises, by topic or by format.</span><span data-for="as">Seven short check-ins, including PHQ-9 and <span class="nw">GAD-7</span>.</span></p>
-          <div class="dm-side">
-            <div class="dm-sp dm-sp-lib" data-for="lib">
-              <p class="dm-sl">In the library</p>
-              <ol class="dm-steps">
-                <li><i>1</i><span><b>Pick a topic</b><small>Understanding Mental Health, Coping and more.</small></span></li>
-                <li><i>2</i><span><b>Choose a format</b><small>Articles, audio, exercises and videos.</small></span></li>
-                <li><i>3</i><span><b>Read in a minute or two</b><small>Most pieces take one or two minutes.</small></span></li>
-              </ol>
-            </div>
-            <div class="dm-sp dm-sp-as" data-for="as">
-              <p class="dm-sl">Check in on your own</p>
-              <ul class="dm-checks">
-                <li><b>PHQ-9</b><em>Mood</em><small>9 questions · 2-3 min</small></li>
-                <li><b><span class="nw">GAD-7</span></b><em>Anxiety</em><small>7 questions · 1-2 min</small></li>
-              </ul>
-              <p class="dm-more">Plus five more, including sleep, drinking habits and everyday wellbeing.</p>
-            </div>
-          </div>
-        </div>
-        <div class="dm-dev">
-          <div class="dm-phone">
-            <div class="dm-screen" id="dm-screen" role="tabpanel" aria-labelledby="dm-tab-lib">
-              <i class="dm-island" aria-hidden="true"></i>
-              <section class="dm-scene dm-lib" data-scene="lib" aria-label="Preview of the full library">
-                <div class="dm-band dm-band-lib"><div class="dm-status"><span>11:17</span><span class="dm-sig"><i></i><i></i><i></i><i></i><b></b></span></div></div>
-                <div class="dm-filters">
-                  <div class="dm-topics"><i class="dm-pill" aria-hidden="true"></i><span class="dm-chip" data-c="all">All</span><span class="dm-chip" data-c="umh">Understanding Mental Health</span><span class="dm-chip">Coping</span></div>
-                  <div class="dm-formats"><span class="dm-fc dm-fall">All</span><span class="dm-fc"><i class="k-art"><svg class="ico"><use href="#i-doc"/></svg></i>Article</span><span class="dm-fc"><i class="k-aud"><svg class="ico"><use href="#i-audio"/></svg></i>Audio</span><span class="dm-fc"><i class="k-ex"><svg class="ico"><use href="#i-puzzle"/></svg></i>Exercises</span></div>
-                </div>
-                <div class="dm-card">
-                  <p class="dm-label">Article</p>
-                  <ul class="dm-list">
-                  <li class="dm-row dm-feat"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Bipolar Disorder: Early Warning Signs</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Depression: Causes, Symptoms and Treatment</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Mindfulness for Beginners: Start With Five Minutes</b><small>1 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>OCD: Understanding Obsessions and Compulsions</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Personality Disorders: Signs and Treatment</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  </ul>
-                </div>
-              </section>
-              <section class="dm-scene dm-as" data-scene="as" aria-label="Preview of the Assessments screen">
-                <div class="dm-band dm-band-as"><div class="dm-status"><span>11:17</span><span class="dm-sig"><i></i><i></i><i></i><i></i><b></b></span></div>
-                  <div class="dm-bar"><span class="dm-back"><svg class="ico"><use href="#i-back"/></svg></span><span class="dm-acts"><span class="dm-bell"><svg class="ico"><use href="#i-bell"/></svg></span><span class="dm-sos">SOS</span></span></div>
-                  <p class="dm-title">Assessments</p>
-                  <p class="dm-subt">Short, standardised check-ins your care team uses to follow how you’re doing.</p>
-                </div>
-                <div class="dm-search">Search assessments</div>
-                <p class="dm-own">Check in on your own</p>
-                <div class="dm-card">
-                  <ul class="dm-list">
-                  <li class="dm-row dm-key"><span class="dm-tx"><b>PHQ-9</b><small>9 questions · 2-3 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row dm-key"><span class="dm-tx"><b>GAD-7</b><small>7 questions · 1-2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-tx"><b>Sleep Troubles-ISI</b><small>7 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-tx"><b>Drinking Habits (AUDIT-C)</b><small>3 questions · 1 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-tx"><b>Everyday Wellbeing (WHO)</b><small>5 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  <li class="dm-row"><span class="dm-tx"><b>Severity of Dependence Scale</b><small>5 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
-                  </ul>
-                </div>
-              </section>
-              <i class="dm-home" aria-hidden="true"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="dm-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
+    <div class="lib-duo">
+      <figure class="lib-shot" data-rv>
+        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 1101px) 250px, (min-width: 641px) 230px, 240px" width="640" height="1436" alt="The For you tab: resources from your care team, quick support exercises and resources chosen for you based on your mood, sessions and goals" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Chosen for you</b>Picks for your mood, sessions and goals, and what your care team shared.</figcaption>
+      </figure>
+      <figure class="lib-shot" data-rv>
+        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-full.webp" srcset="/media/screens/lib-full-320.webp 320w, /media/screens/lib-full-480.webp 480w, /media/screens/lib-full.webp 640w" sizes="(min-width: 1101px) 250px, (min-width: 641px) 230px, 240px" width="640" height="1436" alt="The full resource library filtered to Understanding Mental Health, listing articles on bipolar disorder, depression, mindfulness, OCD and more" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>Full library</b>Browse articles, audio, exercises and videos, and filter by topic or type.</figcaption>
+      </figure>
+      <article class="assess" data-rv aria-labelledby="as-t">
+        <p class="tag">Assessments</p>
+        <h3 id="as-t" class="h3">Well-known questionnaires, whenever you’re ready.</h3>
+        <p>Short, standardised check-ins such as PHQ-9 and GAD-7 that your care team uses to follow how you’re doing.</p>
+        <p class="note-sm">An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</p>
+        <div class="assess-mini"><div class="phone"><div class="phone-screen"><img src="/media/screens/assess-list.webp" srcset="/media/screens/assess-list-320.webp 320w, /media/screens/assess-list-480.webp 480w, /media/screens/assess-list.webp 640w" sizes="200px" width="640" height="1436" alt="The Assessments screen listing PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO) and more" loading="lazy" decoding="async"></div></div></div>
+      </article>
     </div>
   </div>
 </section>
+
 
 <section class="sec sec-tint" id="faq" aria-labelledby="faq-t">
   <div class="wrap">
@@ -486,7 +356,7 @@
       <p>Psychiatrists and psychologists, everyday tools and the people you trust, in one calm app.</p>
     </div>
     <nav class="foot-col" aria-label="Explore"><h2 class="foot-k">Explore</h2><a href="https://goravgupta.com/about-us/">About</a><a href="https://goravgupta.com/journey/">Journey</a><a href="https://goravgupta.com/services/">Services</a><a href="https://goravgupta.com/resources/">Resources</a><a href="https://goravgupta.com/blog/">Blog</a><a href="https://goravgupta.com/video-gallery/">Videos</a><a href="https://goravgupta.com/publication/">Publications</a><a href="https://goravgupta.com/testimonials/">Testimonials</a><a href="https://goravgupta.com/contactus/">Contact</a></nav>
-    <nav class="foot-col" aria-label="The app"><h2 class="foot-k">The app</h2><a href="#consult">Consultations</a><a href="#care">Caregivers and SOS</a><a href="#everyday">Check-ins</a><a href="#learn">Learning library</a><a href="#faq">FAQ</a><a href="#download">Download</a></nav>
+    <nav class="foot-col" aria-label="The app"><h2 class="foot-k">The app</h2><a href="#everyday">Everyday tools</a><a href="#consult">Consultations</a><a href="#care">Caregivers and SOS</a><a href="#learn">Learning library</a><a href="#faq">FAQ</a><a href="#download">Download</a></nav>
     <nav class="foot-col" aria-label="Tulasi Healthcare"><h2 class="foot-k">Tulasi Healthcare</h2><a href="https://www.tulasihealthcare.com/">tulasihealthcare.com</a><a href="https://www.tulasihealthcare.com/contact-us/">Contact Tulasi</a><a href="https://www.tulasihealthcare.com/privacy-policy/">Privacy policy</a><a href="https://www.tulasihealthcare.com/terms-of-use/">Terms of use</a></nav>
   </div>
   <div class="wrap foot-bottom">
