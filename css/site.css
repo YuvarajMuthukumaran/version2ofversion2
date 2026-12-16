@@ -821,10 +821,10 @@ html.motion { scroll-behavior: smooth; }
 
 /* Assessments */
 .lx-pair { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.lx-q { padding: 18px 18px 16px; border-radius: 20px; background: #fff; border: 1px solid var(--violet-line); box-shadow: 0 1px 2px rgba(39, 30, 113, .05), 0 14px 30px -22px rgba(39, 30, 113, .35); }
+.lx-q { display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 20px; background: #fff; border: 1px solid var(--violet-line); box-shadow: 0 1px 2px rgba(39, 30, 113, .05), 0 14px 30px -22px rgba(39, 30, 113, .35); }
 .lx-q b { display: block; font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--violet-ink); }
 .lx-full { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.4; font-weight: 500; color: var(--ink-2); }
-.lx-bars { display: flex; gap: 4px; margin-top: 16px; }
+.lx-bars { display: flex; gap: 4px; margin-top: auto; padding-top: 16px; }
 .lx-bars i { flex: 1; max-width: 22px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4a3bc4, #6f62dc); }
 .lx-q p { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
 .lx-q p span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
