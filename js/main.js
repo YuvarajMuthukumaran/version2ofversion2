@@ -160,21 +160,16 @@
     const seg = bk2.querySelector('.bk2-seg');
     const screen = bk2.querySelector('.bk2-screen');
     const phone = bk2.querySelector('.bk2-phone');
-    const play = bk2.querySelector('[data-bk2-play]');
     const LABEL = [
       'Find a doctor in the app: a search field, filters for all doctors, psychiatrists and psychology, and a list of doctors',
       'A psychiatrist’s profile in the app: specialty, the concerns they treat, patients seen, years of experience and an About Doctor section',
       'Booking in the app: consultation type (video, audio or in clinic), a date, a duration and the available times',
       'Before you confirm: the consultation type, date, duration and time on one screen, with the Confirm button'
     ];
-    const DWELL = [4600, 4800, 5200];
-    let s = 0, timer = 0, mode = 'idle', seen = false;
-    const setMode = m => {
-      mode = m;
-      if (!play) return;
-      play.dataset.mode = m === 'idle' ? 'ended' : m;
-      play.setAttribute('aria-label', m === 'playing' ? 'Pause the walkthrough' : m === 'paused' ? 'Play the walkthrough' : 'Replay the walkthrough');
-    };
+    // Plays by itself and loops: Discover, Connect, Choose, Confirm, then back to Discover.
+    // A tab, a key or a swipe jumps to that scene and the loop carries on from there.
+    const DWELL = [4600, 4800, 5200, 5600];
+    let s = 0, timer = 0, seen = false, hold = false;
     const show = k => {
       s = k;
       bk2.dataset.s = k;
@@ -184,17 +179,16 @@
       screen.setAttribute('aria-label', LABEL[k]);
     };
     const halt = () => clearTimeout(timer);
-    const schedule = () => {
+    const auto = motion && 'IntersectionObserver' in window;
+    const schedule = extra => {
       halt();
-      if (s >= go.length - 1) { setMode('ended'); return; }
+      if (!auto) return;
       timer = setTimeout(() => {
-        if (mode !== 'playing') return;
-        if (root.classList.contains('paused') || document.hidden || !seen) { schedule(); return; }
-        show(s + 1); schedule();
-      }, DWELL[s]);
+        if (root.classList.contains('paused') || document.hidden || !seen || hold) { schedule(); return; }
+        show((s + 1) % go.length); schedule();
+      }, DWELL[s] + (extra || 0));
     };
-    const start = from => { setMode('playing'); if (from != null) show(from); schedule(); };
-    const pick = k => { halt(); show(k); setMode(k === go.length - 1 ? 'ended' : 'paused'); };
+    const pick = k => { show(k); schedule(1600); };
     go.forEach((b, i) => b.addEventListener('click', () => pick(i)));
     seg.addEventListener('keydown', e => {
       const i = go.indexOf(document.activeElement);
@@ -207,11 +201,9 @@
       if (n < 0) return;
       e.preventDefault(); go[n].focus(); pick(n);
     });
-    if (play) play.addEventListener('click', () => {
-      if (mode === 'playing') { halt(); setMode('paused'); }
-      else if (mode === 'paused') start();
-      else start(0);
-    });
+    // Keyboard users get time to read: the loop waits while focus is on the scene tabs.
+    seg.addEventListener('focusin', () => { hold = true; });
+    seg.addEventListener('focusout', () => { hold = false; });
     // Swipe on the phone: left for the next moment, right for the one before. Vertical scrolling stays native.
     let x0 = null, y0 = 0;
     phone.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
@@ -223,13 +215,11 @@
     });
     phone.addEventListener('pointercancel', () => { x0 = null; });
     show(0);
-    if (motion && 'IntersectionObserver' in window) {
-      if (play) play.hidden = false;
-      setMode('paused');
+    if (auto) {
       let first = true;
       const io = new IntersectionObserver(es => es.forEach(e => {
         seen = e.isIntersecting;
-        if (seen && first) { first = false; bk2.classList.add('in'); timer = setTimeout(() => start(), 900); }
+        if (seen && first) { first = false; bk2.classList.add('in'); schedule(900); }
       }), { threshold: .4 });
       io.observe(bk2.querySelector('.bk2-stage'));
     } else {
