@@ -900,3 +900,29 @@ html.motion { scroll-behavior: smooth; }
 @media (max-width: 900px) {
   .bk2.pin .bk2-scroll { height: calc(100vh + 240vh); height: calc(100svh + 240svh); }
 }
+
+/* Phones and tablets: no held screen at all. The four moments sit one under another, each with its own
+   phone, so scrolling down changes the screen with the page's own native scroll and nothing can shake. */
+.bk2-stack { display: none; }
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .bk2.has-stack .bk2-lines, .bk2.has-stack .bk2-stage, .bk2.has-stack .bk2-bar, .bk2.has-stack .bk2-air { display: none; }
+  .bk2.has-stack .bk2-scroll { height: auto; }
+  .bk2.has-stack .bk2-pin { position: static; height: auto; padding: 0; }
+  .bk2.has-stack .bk2-eye { margin-bottom: 0; }
+  .bk2-stack { display: grid; justify-items: center; gap: clamp(56px, 13vw, 96px); margin-top: 26px; text-align: center; }
+  .bk2-item { display: grid; justify-items: center; gap: 10px; width: 100%; }
+  .bk2-step { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bk-indigo); }
+  .bk2-item .bk2-h { font-size: clamp(24px, 6.6vw, 32px); line-height: 1.1; max-width: 17ch; }
+  .bk2-item .bk2-p { font-size: 15.5px; line-height: 1.5; max-width: 34ch; }
+  .bk2.bk2-solo { --pw: min(250px, 62vw); margin-top: 16px; padding: 0 0 22px; overflow: visible; background: none; isolation: auto; }
+  .bk2-solo .bk2-phone { width: var(--pw); }
+  .motion .bk2.bk2-solo[data-s] .bk2-phone, .motion .bk2.bk2-solo .bk2-dev { opacity: 1; transform: none; transition: none; }
+  .bk2-solo .bk2-floor { bottom: -12px; height: 26px; }
+  .bk2.has-stack .bk2-btn-m { display: inline-flex; width: 100%; max-width: 420px; margin-top: 44px; }
+  .bk2.has-stack .bk2-after .bk2-call { margin-top: 18px; }
+  .motion .bk2-item.pre { opacity: 0; }
+  .motion .bk2-item { transition: opacity .6s ease; }
+}
+/* Each stacked phone shows only its own highlight, whatever moment the section itself is on */
+.bk2.bk2-solo .bk2-lift:not(.bk2-chip) { opacity: 0; transform: none; box-shadow: none; }
+.bk2.bk2-solo[data-s="0"] .bk2-lift.k0, .bk2.bk2-solo[data-s="1"] .bk2-lift.k1, .bk2.bk2-solo[data-s="2"] .bk2-lift.k2, .bk2.bk2-solo[data-s="3"] .bk2-lift.k3 { opacity: 1; transform: translateY(calc(var(--pw) * -.01)) scale(var(--ls, 1.035)); box-shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 22px 40px -18px rgba(20, 33, 61, .38), 0 8px 16px -10px rgba(69, 54, 163, .22); }

@@ -189,9 +189,47 @@
       screen.setAttribute('aria-label', LABEL[k]);
     };
     const pinned = motion && 'IntersectionObserver' in window && typeof CSS !== 'undefined' && CSS.supports('position', 'sticky');
+    // Phones and tablets get the four moments one under another, each with its own phone, and no held screen.
+    const stackQ = window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)');
+    const stack = document.createElement('div');
+    stack.className = 'wrap bk2-stack';
+    const dev = bk2.querySelector('.bk2-dev');
+    lines.forEach((ln, k) => {
+      const item = document.createElement('div');
+      item.className = 'bk2-item';
+      const tag = document.createElement('p');
+      tag.className = 'bk2-step';
+      tag.textContent = go[k].textContent;
+      const scene = document.createElement('div');
+      scene.className = 'bk2 bk2-solo in';
+      scene.dataset.s = k;
+      const d = dev.cloneNode(true);
+      d.querySelector('.bk2-screen').setAttribute('aria-label', LABEL[k]);
+      d.querySelectorAll('img').forEach(im => { im.loading = 'lazy'; });
+      scene.append(d);
+      item.append(tag, ln.querySelector('.bk2-h').cloneNode(true), ln.querySelector('.bk2-p').cloneNode(true), scene);
+      stack.append(item);
+    });
+    bk2.querySelector('.bk2-after').before(stack);
+    bk2.classList.add('has-stack');
+    if (stackQ.matches) bk2.classList.add('in');
+    if (motion && 'IntersectionObserver' in window) {
+      const items = Array.from(stack.querySelectorAll('.bk2-item'));
+      items.forEach(el => el.classList.add('pre'));
+      const seen = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.remove('pre'); seen.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -12% 0px' });
+      items.forEach(el => seen.observe(el));
+    }
     let pick = k => show(k);
     if (pinned) {
-      bk2.classList.add('pin');
+      const mode = () => {
+        const on = !stackQ.matches;
+        bk2.classList.toggle('pin', on);
+        if (!on) root.classList.remove('bk2-held');
+        return on;
+      };
+      mode();
       const small = window.matchMedia('(max-width: 900px)');
       // Size the phone so the words, the phone and the tabs always fit in the held screen together.
       const fit = () => {
@@ -213,6 +251,7 @@
       let queued = false;
       const frame = () => {
         queued = false;
+        if (!bk2.classList.contains('pin')) return;
         const r = track.getBoundingClientRect();
         const d = navh - r.top;
         root.classList.toggle('bk2-held', d > -pin.offsetHeight * .12 && d < run);
@@ -235,11 +274,12 @@
         window.scrollTo({ top, behavior: 'smooth' });
       };
       let lastW = 0;
-      const refit = () => { lastW = window.innerWidth; fit(); frame(); };
+      const refit = () => { lastW = window.innerWidth; if (mode()) { fit(); frame(); } };
       window.addEventListener('scroll', onScroll, { passive: true });
       // Phone browsers resize the page as their address bar slides away; only a change of width resizes the phone.
       window.addEventListener('resize', () => { if (window.innerWidth !== lastW) refit(); else onScroll(); });
       small.addEventListener('change', refit);
+      stackQ.addEventListener('change', refit);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
       refit();
     }
