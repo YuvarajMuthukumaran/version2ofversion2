@@ -778,3 +778,46 @@ html.motion { scroll-behavior: smooth; }
   .bk2-stage { margin-top: 18px; }
   .bk2-bar { margin-top: 26px; }
 }
+
+/* Learning: line up the two captions under the library screens, whatever their length. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 641px) {
+    .lib-shot { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+    .lib-shot figcaption { margin-top: 0; }
+  }
+  @media (min-width: 1101px) { .assess { grid-row: span 2; } }
+}
+
+/* Download band on phones: the store buttons use the full width, and on the narrowest phones they stack. */
+@media (max-width: 900px) {
+  .final-act { justify-items: stretch; }
+  .final-act .stores { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 359px) {
+  .final-act .stores { flex-wrap: wrap; }
+  .final-act .store { flex: 1 1 100%; justify-content: flex-start; padding-inline: 18px; }
+}
+
+/* Everyday tools on phones: a calm vertical list, so scrolling down always moves down the page.
+   Each card keeps its words on the left and the real app screen on the right, cropped by the card. */
+@media (max-width: 640px) {
+  .ev .tools { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; gap: 14px; margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; overscroll-behavior: auto; }
+  .ev .tool { --pw-m: clamp(112px, 33vw, 148px); position: relative; display: block; min-height: calc(var(--pw-m) * 1.78); padding: 22px calc(var(--pw-m) + 34px) 24px 20px; scroll-snap-align: none; }
+  .ev .tool .h3 { font-size: 18.5px; }
+  .ev .tool p:not(.tag) { max-width: none; font-size: 15px; line-height: 1.55; }
+  .ev .tool-media { position: absolute; top: 20px; right: 16px; bottom: 0; margin: 0; padding: 0; overflow: hidden; background: none; border-radius: 0; display: block; }
+  .ev .tool .phone, .motion .ev .tool .phone { --pw: var(--pw-m); translate: 0 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 0 0 calc(var(--b) * .45) #1c2638, 0 18px 30px -18px rgba(15, 35, 70, .45); }
+  .ev .t-mood { background: linear-gradient(250deg, #fdf0e6, #fff 58%); }
+  .ev .t-journal { background: linear-gradient(250deg, #ecf1fc, #fff 58%); }
+  .ev .t-sleep { background: linear-gradient(250deg, #e6edfb, #fff 58%); }
+  .ev .t-breath { background: linear-gradient(250deg, #e4effb, #fff 58%); }
+}
+@media (max-width: 359px) {
+  .ev .tool { --pw-m: 176px; min-height: 0; padding: 20px 18px 0; }
+  .ev .tool-media { position: relative; top: auto; right: auto; height: 250px; margin: 20px -18px 0; padding: 22px 0 0; display: flex; justify-content: center; align-items: flex-start; }
+}
+
+/* Phones: page content fades out above the floating header instead of showing under the status bar. */
+@media (max-width: 900px) {
+  .nav::before { content: ""; position: absolute; z-index: -1; left: -12px; right: -12px; top: calc(-12px - env(safe-area-inset-top)); height: calc(40px + env(safe-area-inset-top)); pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .96) 30%, rgba(255, 255, 255, 0)); }
+}
