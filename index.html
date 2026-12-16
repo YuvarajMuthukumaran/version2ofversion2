@@ -33,8 +33,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
   <script src="/js/boot.js?v=5529856012"></script>
-  <link rel="stylesheet" href="/css/site.css?v=44a289acca">
-  <script defer src="/js/main.js?v=ebb3cc174e"></script>
+  <link rel="stylesheet" href="/css/site.css?v=b06a98efa0">
+  <script defer src="/js/main.js?v=d65c1e3833"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -66,6 +66,8 @@
     <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="16" y="13.5" width="4.5" height="7" rx="2"/></symbol>
     <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 4.5a2 2 0 1 1 4 0V6h4.5v4.5H19a2 2 0 1 1 0 4h-1.5V19H13v-1.5a2 2 0 1 0-4 0V19H4.5v-4.5H6a2 2 0 1 0 0-4H4.5V6H9z"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="#34a853" stroke="none" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2Z"/><path fill="#fbbc04" stroke="none" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2Z"/><path fill="#ea4335" stroke="none" d="M16.7 15.3 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.7-6.3Z"/><path fill="#4285f4" stroke="none" d="M16.7 8.7 5 2.4c-.5-.3-1-.3-1.4-.1L13.4 12l3.3-3.3Z"/></symbol>
   </defs>
 </svg>
@@ -355,47 +357,66 @@
       </div>
     </article>
 
-    <div class="lx">
-      <header class="lx-head" data-rv>
-        <h3 class="lx-title">Read, listen and check in.</h3>
-        <p class="lx-sub">Browse the whole library, or take a short questionnaire your care team uses to follow how you’re doing.</p>
-      </header>
-      <div class="lx-grid">
-        <article class="lx-panel lx-lib" data-rv aria-labelledby="lb-t2">
-          <p class="tag lx-tag">Full library</p>
-          <h4 id="lb-t2" class="lx-h">Browse by topic or format.</h4>
-          <p class="lx-p">Videos, articles, audio and exercises about mental health, filtered by a topic such as Understanding Mental Health or Coping, or by format.</p>
-          <div class="lx-filters" role="img" aria-label="The library filters in the app: topics All, Understanding Mental Health and Coping, and formats All, Article, Audio and Exercises">
-            <span class="lx-in">In the app</span>
-            <div class="lx-row">
-              <span class="lx-chip">All</span><span class="lx-chip is-on">Understanding Mental Health</span><span class="lx-chip">Coping</span>
-            </div>
-            <div class="lx-row">
-              <span class="lx-chip lx-all">All</span>
-              <span class="lx-chip"><i class="lx-k k-art"><svg class="ico"><use href="#i-doc"/></svg></i>Article</span>
-              <span class="lx-chip"><i class="lx-k k-aud"><svg class="ico"><use href="#i-audio"/></svg></i>Audio</span>
-              <span class="lx-chip"><i class="lx-k k-ex"><svg class="ico"><use href="#i-puzzle"/></svg></i>Exercises</span>
+    <div class="dm" id="demo" data-scene="lib">
+      <div class="dm-stage">
+        <div class="dm-light" aria-hidden="true"><i class="dm-g1"></i><i class="dm-g2"></i><i class="dm-sweep"></i></div>
+        <div class="dm-copy">
+          <p class="dm-eye">Inside the app</p>
+          <h3 class="dm-h">Read, listen and check in.</h3>
+          <p class="dm-p">Browse the whole library, or take a short questionnaire your care team uses to follow how you’re doing.</p>
+          <div class="dm-tabs" role="tablist" aria-label="Choose a screen to preview">
+            <i class="dm-ind" aria-hidden="true"></i>
+            <button type="button" role="tab" id="dm-tab-lib" aria-controls="dm-screen" aria-selected="true" data-go="lib">Library</button>
+            <button type="button" role="tab" id="dm-tab-as" aria-controls="dm-screen" aria-selected="false" tabindex="-1" data-go="as">Assessments</button>
+          </div>
+          <p class="dm-cap" aria-live="polite"><span data-for="lib">Videos, articles, audio and exercises, by topic or by format.</span><span data-for="as">Seven short check-ins, including PHQ-9 and <span class="nw">GAD-7</span>.</span></p>
+        </div>
+        <div class="dm-dev">
+          <div class="dm-phone">
+            <div class="dm-screen" id="dm-screen" role="tabpanel" aria-labelledby="dm-tab-lib">
+              <i class="dm-island" aria-hidden="true"></i>
+              <section class="dm-scene dm-lib" data-scene="lib" aria-label="Preview of the full library">
+                <div class="dm-band dm-band-lib"><div class="dm-status"><span>11:17</span><span class="dm-sig"><i></i><i></i><i></i><i></i><b></b></span></div></div>
+                <div class="dm-filters">
+                  <div class="dm-topics"><i class="dm-pill" aria-hidden="true"></i><span class="dm-chip" data-c="all">All</span><span class="dm-chip" data-c="umh">Understanding Mental Health</span><span class="dm-chip">Coping</span></div>
+                  <div class="dm-formats"><span class="dm-fc dm-fall">All</span><span class="dm-fc"><i class="k-art"><svg class="ico"><use href="#i-doc"/></svg></i>Article</span><span class="dm-fc"><i class="k-aud"><svg class="ico"><use href="#i-audio"/></svg></i>Audio</span><span class="dm-fc"><i class="k-ex"><svg class="ico"><use href="#i-puzzle"/></svg></i>Exercises</span></div>
+                </div>
+                <div class="dm-card">
+                  <p class="dm-label">Article</p>
+                  <ul class="dm-list">
+                  <li class="dm-row dm-feat"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Bipolar Disorder: Early Warning Signs</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Depression: Causes, Symptoms and Treatment</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Mindfulness for Beginners: Start With Five Minutes</b><small>1 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>OCD: Understanding Obsessions and Compulsions</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-ai"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="dm-tx"><b>Personality Disorders: Signs and Treatment</b><small>2 min read</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="dm-scene dm-as" data-scene="as" aria-label="Preview of the Assessments screen">
+                <div class="dm-band dm-band-as"><div class="dm-status"><span>11:17</span><span class="dm-sig"><i></i><i></i><i></i><i></i><b></b></span></div>
+                  <div class="dm-bar"><span class="dm-back"><svg class="ico"><use href="#i-back"/></svg></span><span class="dm-acts"><span class="dm-bell"><svg class="ico"><use href="#i-bell"/></svg></span><span class="dm-sos">SOS</span></span></div>
+                  <p class="dm-title">Assessments</p>
+                  <p class="dm-subt">Short, standardised check-ins your care team uses to follow how you’re doing.</p>
+                </div>
+                <div class="dm-search">Search assessments</div>
+                <p class="dm-own">Check in on your own</p>
+                <div class="dm-card">
+                  <ul class="dm-list">
+                  <li class="dm-row dm-key"><span class="dm-tx"><b>PHQ-9</b><small>9 questions · 2-3 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row dm-key"><span class="dm-tx"><b>GAD-7</b><small>7 questions · 1-2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-tx"><b>Sleep Troubles-ISI</b><small>7 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-tx"><b>Drinking Habits (AUDIT-C)</b><small>3 questions · 1 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-tx"><b>Everyday Wellbeing (WHO)</b><small>5 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  <li class="dm-row"><span class="dm-tx"><b>Severity of Dependence Scale</b><small>5 questions · 2 min</small></span><svg class="ico dm-chev"><use href="#i-chev"/></svg></li>
+                  </ul>
+                </div>
+              </section>
+              <i class="dm-home" aria-hidden="true"></i>
             </div>
           </div>
-          <ul class="lx-list" data-st aria-label="Three articles from the library">
-            <li><span class="lx-ic" aria-hidden="true"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="lx-tt"><b>Bipolar Disorder: Early Warning Signs</b><span>Article<em> · Understanding Mental Health</em></span></span><small>2 min read</small></li>
-            <li><span class="lx-ic" aria-hidden="true"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="lx-tt"><b>Depression: Causes, Symptoms and Treatment</b><span>Article<em> · Understanding Mental Health</em></span></span><small>2 min read</small></li>
-            <li><span class="lx-ic" aria-hidden="true"><i><svg class="ico"><use href="#i-doc"/></svg></i></span><span class="lx-tt"><b>Mindfulness for Beginners: Start With Five Minutes</b><span>Article<em> · Understanding Mental Health</em></span></span><small>1 min read</small></li>
-          </ul>
-        </article>
-
-        <article class="lx-panel lx-as" data-rv aria-labelledby="lb-t3">
-          <p class="tag lx-tag">Assessments</p>
-          <h4 id="lb-t3" class="lx-h">Check in at your own pace.</h4>
-          <p class="lx-p">Short, standardised check-ins your care team uses to follow how you’re doing.</p>
-          <div class="lx-pair" data-st>
-            <div class="lx-q"><b>PHQ-9</b><span class="lx-full">Patient Health Questionnaire</span><span class="lx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><span><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>9 questions</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>2-3 min</span></p></div>
-            <div class="lx-q"><b>GAD-7</b><span class="lx-full">Generalised Anxiety Disorder scale</span><span class="lx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><span><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>7 questions</span><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>1-2 min</span></p></div>
-          </div>
-          <p class="lx-also"><b>Also in the app:</b> Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO), Severity of Dependence Scale and Stress Levels (K-10).</p>
-          <p class="lx-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
-        </article>
+        </div>
       </div>
+      <p class="dm-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</span></p>
     </div>
   </div>
 </section>

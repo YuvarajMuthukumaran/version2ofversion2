@@ -235,4 +235,92 @@
   }
 
 
+
+  // The phone demo: two scenes inside one phone. A tab swaps the scene at once and replays that scene's short sequence;
+  // the frame stays still while the screens slide, the tab indicator follows and the light behind the phone shifts.
+  const dm = document.getElementById('demo');
+  if (dm) {
+    const tabs = $$('[role="tab"]', dm);
+    const scenes = { lib: dm.querySelector('.dm-lib'), as: dm.querySelector('.dm-as') };
+    const topics = dm.querySelector('.dm-topics');
+    const pill = dm.querySelector('.dm-pill');
+    const panel = dm.querySelector('#dm-screen');
+    const BEATS = ['seq', 'b1', 'b2', 'b3', 'b4', 'b5'];
+    let timers = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const place = (key, still) => {
+      const c = topics.querySelector(`[data-c="${key}"]`);
+      if (still) pill.style.transition = 'none';
+      pill.style.setProperty('--px', c.offsetLeft + 'px');
+      pill.style.setProperty('--pw', c.offsetWidth + 'px');
+      topics.dataset.on = key;
+      if (still) { void pill.offsetWidth; pill.style.transition = ''; }
+    };
+    const play = name => {
+      const el = scenes[name];
+      el.classList.remove(...BEATS);
+      if (!motion) { if (name === 'lib') place('umh', true); el.classList.add('b1', 'b2', 'b3', 'b4', 'b5'); return; }
+      el.classList.add('seq');
+      if (name === 'lib') {
+        place('all', true);
+        at(80, () => el.classList.add('b1'));
+        at(520, () => place('umh'));
+        at(1050, () => el.classList.add('b2'));
+        at(1750, () => el.classList.add('b3'));
+        at(3200, () => el.classList.add('b4', 'b5'));
+      } else {
+        el.classList.add('b1');
+        at(420, () => el.classList.add('b2'));
+        at(1150, () => el.classList.add('b3'));
+        at(2050, () => el.classList.add('b4'));
+        at(2950, () => el.classList.add('b5'));
+      }
+    };
+    const set = name => {
+      dm.dataset.scene = name;
+      tabs.forEach(t => {
+        const on = t.dataset.go === name;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) panel.setAttribute('aria-labelledby', t.id);
+      });
+      Object.entries(scenes).forEach(([k, el]) => { const on = k === name; el.setAttribute('aria-hidden', String(!on)); el.inert = !on; });
+    };
+    const go = name => {
+      clear();
+      dm.classList.add('live', 'lit');
+      set(name);
+      if (motion) { dm.classList.remove('dm-swept'); void dm.offsetWidth; dm.classList.add('dm-swept'); }
+      play(name);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => go(t.dataset.go));
+      t.addEventListener('keydown', e => {
+        const k = e.key;
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
+        e.preventDefault();
+        const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[n].focus();
+        go(tabs[n].dataset.go);
+      });
+    });
+    set('lib');
+    if (!motion) { dm.classList.add('live', 'lit'); play('lib'); }
+    else {
+      scenes.lib.classList.add('seq');
+      place('all', true);
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        if (dm.classList.contains('live')) return;
+        dm.classList.add('live', 'dm-swept');
+        setTimeout(() => { if (!dm.classList.contains('lit')) { dm.classList.add('lit'); play('lib'); } }, 650);
+      }, { threshold: .3 });
+      io.observe(dm.querySelector('.dm-stage'));
+    }
+    const replace = () => place(topics.dataset.on || 'umh', true);
+    window.addEventListener('resize', replace, { passive: true });
+    if (document.fonts) document.fonts.ready.then(replace);
+  }
 })();
