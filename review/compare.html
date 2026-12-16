@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Review only: check-in treatments</title>
+  <meta name="description" content="Your mind in good hands. Care from Tulasi Healthcare, now in your pocket: find and book psychiatrists and psychologists, bring someone you trust into your care, check in every day and learn with resources matched to you.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/media/brand/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/js/main.js"></script>
+
+  <style>
+    .board { padding: 40px 0 80px; }
+    .board h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+    .board > .wrap > p { margin-top: 10px; max-width: 760px; color: var(--ink-2); line-height: 1.6; }
+    .row { margin-top: 40px; }
+    .row h2 { font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .row > p { color: var(--ink-2); margin-bottom: 18px; }
+    .rec { margin-top: 40px; padding: 20px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--line); line-height: 1.6; color: var(--ink-2); }
+    .rec b { color: var(--ink); }
+    .vb .t-mood .glyph, .vb .t-journal .chips, .vb .t-journal .typed { display: none; }
+    .vb .tool .tool-copy { min-height: 0; }
+  </style>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-resume" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 2.5h7l4.5 4.5v14.5H7z"/><path d="M14 2.5V7h4.5M9.8 12h5.6M9.8 15.5h5.6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19 13 11"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.2c0 5-7 9.3-7 9.3Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.6a3.2 3.2 0 0 1 0 6.1M17.5 14a5.5 5.5 0 0 1 3 5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M12.5 7.5l4 4"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.3 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.2ZM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="#34a853" stroke="none" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2Z"/><path fill="#fbbc04" stroke="none" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2Z"/><path fill="#ea4335" stroke="none" d="M16.7 15.3 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.7-6.3Z"/><path fill="#4285f4" stroke="none" d="M16.7 8.7 5 2.4c-.5-.3-1-.3-1.4-.1L13.4 12l3.3-3.3Z"/></symbol>
+  </defs>
+</svg>
+<main class="board">
+  <div class="wrap">
+    <p class="eyebrow">Review only · not linked from the site, not deployed, not indexed</p>
+    <h1>Check-ins: which visuals sit above the phones?</h1>
+    <p>The same four captions and recordings from Anu Yadav’s complete demo account in both rows. Only the extra visuals above each phone change. Breathing stays the same in both as the baseline, because its square follows the recording step by step.</p>
+    <section class="row">
+      <h2>A. On the page now: all four visuals, centred</h2>
+      <p>Mood dial, journal options, sleep clock and breathing square, each centred above its phone.</p>
+      <div class="tools">
+      <article class="tool t-mood" data-rv data-loop aria-labelledby="t1a">
+        <div class="tool-copy">
+          <p class="tag">Check in</p>
+          <h3 id="t1a" class="h3">How are you feeling today?</h3>
+          <p>Turn the dial anywhere from Deep low to Very active, then save it, or choose Maybe Later.</p>
+          <svg class="glyph g-mood" viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round"><path pathLength="1" d="M20.2 96.4A80 80 0 0 1 32.2 59.6" stroke="#f07a73"/><path pathLength="1" d="M38.7 50.6A80 80 0 0 1 70.0 27.8" stroke="#f8a45c"/><path pathLength="1" d="M80.6 24.4A80 80 0 0 1 119.4 24.4" stroke="#f6cf4d"/><path pathLength="1" d="M130.0 27.8A80 80 0 0 1 161.3 50.6" stroke="#b5dc58"/><path pathLength="1" d="M167.8 59.6A80 80 0 0 1 179.8 96.4" stroke="#5fcd7d"/></g><g class="needle"><line x1="100" y1="102" x2="100" y2="46" stroke="#1d1747" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="102" r="10" fill="#1d1747"/></g></svg>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/mood.webp" data-play aria-label="Silent recording of the mood dial being turned in the app"><source src="/media/rec/mood.mp4" type="video/mp4"><source src="/media/rec/mood.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
+      <article class="tool t-journal" data-rv data-loop aria-labelledby="t2a">
+        <div class="tool-copy">
+          <p class="tag">Journal</p>
+          <h3 id="t2a" class="h3">Say it however you want.</h3>
+          <p>Type it, speak it, or leave it wordless. Whatever’s on your mind, it doesn’t need to be tidy.</p>
+          <ul class="chips" aria-label="Ways to journal">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Voice</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>Photo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Draw</li>
+          </ul>
+          <p class="typed" aria-hidden="true"><span data-type="I took a quiet walk today.">I took a quiet walk today.</span><i class="caret"></i></p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/write.webp" srcset="/media/screens/write-320.webp 320w, /media/screens/write-480.webp 480w, /media/screens/write.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The journal screen, Say it however you want, with an entry that reads I took a quiet walk today and buttons for voice, photo and drawing" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-sleep" data-rv data-loop aria-labelledby="t3a">
+        <div class="tool-copy">
+          <p class="tag">Sleep</p>
+          <h3 id="t3a" class="h3">How did you sleep?</h3>
+          <p>Drag the moon and the sun around the clock to log when you fell asleep and when you woke.</p>
+          <svg class="glyph g-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><linearGradient id="g-ringa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bf0"/><stop offset=".55" stop-color="#c3b5ff"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs>
+            <circle class="ring-track" cx="100" cy="100" r="84"/>
+            <g class="ring-ticks"><line x1="100" y1="30" x2="100" y2="40" transform="rotate(0 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(30 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(60 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(90 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(120 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(150 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(180 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(210 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(240 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(270 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(300 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(330 100 100)"/></g>
+            <circle class="ring-arc" cx="100" cy="100" r="84" pathLength="1" transform="rotate(-90 100 100)"/>
+            <g class="ring-moon"><circle cx="100" cy="16" r="13" fill="#2a1f78"/><path d="M104 8a9 9 0 1 0 6 13 7 7 0 0 1-6-13z" fill="#e9e4ff"/></g>
+            <g class="ring-sun"><circle cx="100" cy="16" r="15" fill="#f2b544" opacity=".22"/><circle cx="100" cy="16" r="8" fill="#ffd27a"/></g>
+          </svg>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/sleep.webp" srcset="/media/screens/sleep-320.webp 320w, /media/screens/sleep-480.webp 480w, /media/screens/sleep.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The sleep check-in: a clock with the moon at 10 PM and the sun at 8 AM, 10 hours of sleep" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-breath" data-rv data-loop aria-labelledby="t4a">
+        <div class="tool-copy">
+          <p class="tag">Breathe</p>
+          <h3 id="t4a" class="h3">Slow down.</h3>
+          <p>A guided box-breathing exercise for moments that feel too fast: in for four, hold for four, out for four, hold for four.</p>
+          <div class="glyph g-box" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="box-track" x="10" y="10" width="180" height="180" rx="30"/><rect class="box-run" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/><rect class="box-dot" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/></svg><p class="cue"><span>Breathe in</span><span>Hold</span><span>Breathe out</span><span>Hold</span></p></div>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play data-breath aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
+    </div>
+    </section>
+    <section class="row vb">
+      <h2>B. Experiment: no visuals on mood and journal</h2>
+      <p>The mood dial and journal options are removed, because each phone already shows the same thing. The sleep clock is centred above its phone, and breathing is unchanged.</p>
+      <div class="tools">
+      <article class="tool t-mood" data-rv data-loop aria-labelledby="t1b">
+        <div class="tool-copy">
+          <p class="tag">Check in</p>
+          <h3 id="t1b" class="h3">How are you feeling today?</h3>
+          <p>Turn the dial anywhere from Deep low to Very active, then save it, or choose Maybe Later.</p>
+          <svg class="glyph g-mood" viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke-width="15" stroke-linecap="round"><path pathLength="1" d="M20.2 96.4A80 80 0 0 1 32.2 59.6" stroke="#f07a73"/><path pathLength="1" d="M38.7 50.6A80 80 0 0 1 70.0 27.8" stroke="#f8a45c"/><path pathLength="1" d="M80.6 24.4A80 80 0 0 1 119.4 24.4" stroke="#f6cf4d"/><path pathLength="1" d="M130.0 27.8A80 80 0 0 1 161.3 50.6" stroke="#b5dc58"/><path pathLength="1" d="M167.8 59.6A80 80 0 0 1 179.8 96.4" stroke="#5fcd7d"/></g><g class="needle"><line x1="100" y1="102" x2="100" y2="46" stroke="#1d1747" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="102" r="10" fill="#1d1747"/></g></svg>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/mood.webp" data-play aria-label="Silent recording of the mood dial being turned in the app"><source src="/media/rec/mood.mp4" type="video/mp4"><source src="/media/rec/mood.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
+      <article class="tool t-journal" data-rv data-loop aria-labelledby="t2b">
+        <div class="tool-copy">
+          <p class="tag">Journal</p>
+          <h3 id="t2b" class="h3">Say it however you want.</h3>
+          <p>Type it, speak it, or leave it wordless. Whatever’s on your mind, it doesn’t need to be tidy.</p>
+          <ul class="chips" aria-label="Ways to journal">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>Voice</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>Photo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Draw</li>
+          </ul>
+          <p class="typed" aria-hidden="true"><span data-type="I took a quiet walk today.">I took a quiet walk today.</span><i class="caret"></i></p>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/write.webp" srcset="/media/screens/write-320.webp 320w, /media/screens/write-480.webp 480w, /media/screens/write.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The journal screen, Say it however you want, with an entry that reads I took a quiet walk today and buttons for voice, photo and drawing" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-sleep" data-rv data-loop aria-labelledby="t3b">
+        <div class="tool-copy">
+          <p class="tag">Sleep</p>
+          <h3 id="t3b" class="h3">How did you sleep?</h3>
+          <p>Drag the moon and the sun around the clock to log when you fell asleep and when you woke.</p>
+          <svg class="glyph g-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><linearGradient id="g-ringb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bf0"/><stop offset=".55" stop-color="#c3b5ff"/><stop offset="1" stop-color="#f2b544"/></linearGradient></defs>
+            <circle class="ring-track" cx="100" cy="100" r="84"/>
+            <g class="ring-ticks"><line x1="100" y1="30" x2="100" y2="40" transform="rotate(0 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(30 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(60 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(90 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(120 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(150 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(180 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(210 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(240 100 100)"/><line x1="100" y1="30" x2="100" y2="40" transform="rotate(270 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(300 100 100)"/><line x1="100" y1="30" x2="100" y2="36" transform="rotate(330 100 100)"/></g>
+            <circle class="ring-arc" cx="100" cy="100" r="84" pathLength="1" transform="rotate(-90 100 100)"/>
+            <g class="ring-moon"><circle cx="100" cy="16" r="13" fill="#2a1f78"/><path d="M104 8a9 9 0 1 0 6 13 7 7 0 0 1-6-13z" fill="#e9e4ff"/></g>
+            <g class="ring-sun"><circle cx="100" cy="16" r="15" fill="#f2b544" opacity=".22"/><circle cx="100" cy="16" r="8" fill="#ffd27a"/></g>
+          </svg>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/sleep.webp" srcset="/media/screens/sleep-320.webp 320w, /media/screens/sleep-480.webp 480w, /media/screens/sleep.webp 640w" sizes="(min-width: 1101px) 216px, 220px" alt="The sleep check-in: a clock with the moon at 10 PM and the sun at 8 AM, 10 hours of sleep" width="640" height="1436" loading="lazy" decoding="async"></div></div>
+        </div>
+      </article>
+      <article class="tool t-breath" data-rv data-loop aria-labelledby="t4b">
+        <div class="tool-copy">
+          <p class="tag">Breathe</p>
+          <h3 id="t4b" class="h3">Slow down.</h3>
+          <p>A guided box-breathing exercise for moments that feel too fast: in for four, hold for four, out for four, hold for four.</p>
+          <div class="glyph g-box" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="box-track" x="10" y="10" width="180" height="180" rx="30"/><rect class="box-run" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/><rect class="box-dot" x="10" y="10" width="180" height="180" rx="30" pathLength="1"/></svg><p class="cue"><span>Breathe in</span><span>Hold</span><span>Breathe out</span><span>Hold</span></p></div>
+        </div>
+        <div class="tool-media">
+          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play data-breath aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div>
+        </div>
+      </article>
+    </div>
+    </section>
+    <div class="rec"><b>Recommendation: A.</b> The four cards stay the same height, and their phones line up on one baseline. In B, the mood and journal cards get an empty gap above the phone, or the four phones sit at different heights. The visuals above mood and sleep mirror controls the visitor sees on the phone right below, so they read as a preview, not a repeat. If the team prefers B, ship it only together with phones that start at the same height in every card.</div>
+  </div>
+</main>
+</body>
+</html>

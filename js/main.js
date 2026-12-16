@@ -1,4 +1,4 @@
-/* Tulasi Healthcare app launch, v2: menu, word-by-word headlines, reveals, loops that rest off screen, scroll depth, the hero tilt, videos that play only while seen, and the rise of the 3D hands. */
+/* Tulasi Healthcare app launch, v2: menu, word-by-word headlines, reveals, loops that rest off screen, scroll depth, the hero tilt, videos that play only while seen. */
 (() => {
   // Add the store URLs here once the app is public. Until then the badges point to the download section.
   const STORE_LINKS = { 'app-store': '', 'google-play': '' };
@@ -139,73 +139,93 @@
     }
   }
 
-  // Recordings play only while on screen, and never with reduced motion
+  // Recordings play only while on screen, never with reduced motion, and never while the visitor has paused animations
+  const videos = $$('video[data-play]');
+  const seen = new Set();
+  const playIfAllowed = v => { if (root.classList.contains('paused') || !seen.has(v)) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   if (motion && 'IntersectionObserver' in window) {
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      if (e.isIntersecting) { seen.add(v); playIfAllowed(v); } else { seen.delete(v); v.pause(); }
     }), { threshold: .35 });
-    $$('video[data-play]').forEach(v => vio.observe(v));
+    videos.forEach(v => vio.observe(v));
   }
 
-  // The 3D hands: fetched only after the page has loaded and the main thread is free, and only on devices with a
-  // graphics chip. Software GL (no GPU) keeps the flat SVG hands, which it can draw without stalling the page.
-  const handsEls = $$('[data-hands]');
-  const flatHands = () => handsEls.forEach(el => { el.classList.add('no-gl'); el.dispatchEvent(new Event('hands:ready')); });
-  const hardwareGL = () => {
-    try {
-      const c = document.createElement('canvas');
-      const gl = c.getContext('webgl2') || c.getContext('webgl');
-      if (!gl) return false;
-      const ext = gl.getExtension('WEBGL_debug_renderer_info');
-      const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-      const lose = gl.getExtension('WEBGL_lose_context');
-      if (lose) lose.loseContext();
-      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
-    } catch (e) { return false; }
-  };
-  const loadHands = () => {
-    const meta = document.querySelector('meta[name="tulasi-hands"]');
-    if (!handsEls.length || !meta) return;
-    if (!hardwareGL()) return flatHands();
-    const s = document.createElement('script');
-    s.type = 'module';
-    s.src = meta.getAttribute('data-src');
-    s.onerror = flatHands;
-    document.head.appendChild(s);
-  };
-  const whenIdle = cb => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 200));
-  if (document.readyState === 'complete') whenIdle(loadHands);
-  else window.addEventListener('load', () => whenIdle(loadHands), { once: true });
+  // Pause and resume every loop on the page (CSS loops and recordings)
+  const toggles = $$('[data-motion-toggle]');
+  toggles.forEach(btn => btn.addEventListener('click', () => {
+    const paused = root.classList.toggle('paused');
+    toggles.forEach(b => {
+      b.setAttribute('aria-pressed', String(paused));
+      b.querySelector('span').textContent = paused ? 'Resume animations' : 'Pause animations';
+    });
+    videos.forEach(v => (paused ? v.pause() : playIfAllowed(v)));
+  }));
 
-  // The hands rise once, when first seen. Without motion they rest fully cupped (hands.js default).
-  if (motion) {
-    const ease = t => 1 - Math.pow(1 - t, 3);
-    const rise = (el, delay, dur) => {
-      const st = el.__h || (el.__h = { rise: 0 });
-      const t0 = performance.now() + delay;
-      const step = now => {
-        const t = Math.min(Math.max((now - t0) / dur, 0), 1);
-        st.rise = ease(t);
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+  // Consultations story: the reader's scroll picks the chapter, and the pinned device follows it.
+  // --p (0 to 1) is how far through the chapters the reader is; it drives the rail, the device's tilt and the ambient light.
+  // The chapter itself changes the screen, spotlight, tap and floating details, so the story works with reduced motion too.
+  const story = document.querySelector('[data-story]');
+  if (story) {
+    const chs = $$('.st-ch', story);
+    const shots = $$('.st-shot', story);
+    const stage = story.querySelector('.st-stage');
+    const narrow = window.matchMedia('(max-width: 900px)');
+    let active = -1, queued = false, live = !('IntersectionObserver' in window);
+    const show = k => {
+      if (k === active) return;
+      active = k;
+      story.dataset.active = k;
+      chs.forEach((c, i) => c.classList.toggle('is-on', i === k));
+      shots.forEach((img, i) => {
+        img.classList.toggle('is-active', i === k);
+        img.classList.toggle('is-past', i < k);
+        if (i === k) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      });
     };
-    // hands.js loads after the page, so each rise waits for its scene to be ready as well as seen
-    const ready = el => new Promise(done => {
-      if (el.classList.contains('gl-on') || el.classList.contains('no-gl')) return done();
-      el.addEventListener('hands:ready', done, { once: true });
-      setTimeout(done, 8000);
-    });
-    handsEls.forEach(el => {
-      el.__h = { rise: 0 };
-      const hero = !!el.closest('.hero');
-      const io = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        ready(el).then(() => rise(el, hero ? 120 : 150, hero ? 2600 : 1800));
-      }, { threshold: .2 });
-      io.observe(el);
-    });
+    const measure = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      // Wide screens: a chapter takes over once its middle passes 70% of the screen (about when its title reaches the middle).
+      // Narrow screens: once its top comes out from under the pinned device.
+      const line = narrow.matches ? stage.getBoundingClientRect().bottom + vh * .06 : vh * .7;
+      let k = 0;
+      chs.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        if ((narrow.matches ? r.top : r.top + r.height / 2) < line) k = i;
+      });
+      show(k);
+      // Progress runs from the middle of the first chapter to the middle of the last, so the rail fills dot to dot
+      const mid = c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; };
+      const a = mid(chs[0]), z = mid(chs[chs.length - 1]);
+      const p = Math.min(1, Math.max(0, (vh * .55 - a) / Math.max(1, z - a)));
+      story.style.setProperty('--p', p.toFixed(4));
+    };
+    const ask = () => { if (live && !queued) { queued = true; requestAnimationFrame(measure); } };
+    if (!live) new IntersectionObserver(es => es.forEach(e => { live = e.isIntersecting; if (live) ask(); })).observe(story);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    // Load the next screens early so a change never waits on the network
+    shots.forEach(img => { img.loading = 'eager'; });
+    show(0);
+    ask();
   }
+
+  // Breathing: the recording is exactly one 16-second cycle. The square and its cue take their start time from the
+  // recording whenever it starts, resumes or loops, so the two never drift apart or cut in mid-breath.
+  const breath = document.querySelector('video[data-breath]');
+  const box = breath && breath.closest('.tool').querySelector('.g-box');
+  if (motion && breath && box) {
+    const sync = () => {
+      box.style.setProperty('--bt', (-breath.currentTime).toFixed(3) + 's');
+      box.classList.add('resync');
+      void box.offsetWidth;
+      box.classList.remove('resync');
+    };
+    let last = 0;
+    breath.addEventListener('playing', sync);
+    breath.addEventListener('seeked', sync);
+    breath.addEventListener('timeupdate', () => { if (breath.currentTime + .5 < last) sync(); last = breath.currentTime; });
+  }
+
 })();

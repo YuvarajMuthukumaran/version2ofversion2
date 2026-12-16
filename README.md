@@ -4,27 +4,26 @@ The v2 launch page for the Tulasi Healthcare mobile app, restyled to sit inside 
 
 ## Design
 
-The same content, real app screens, motion and 3D hands as v2, in the Dr. Gorav Gupta site's own system:
+Real app screens and motion, in the Dr. Gorav Gupta site's own system:
 
 - **Type:** [Geist](https://vercel.com/font) for everything, with the hero title in [Source Serif 4](https://github.com/adobe-fonts/source-serif) at 500, as on the site. Both are SIL Open Font License, self-hosted and subset in `fonts/`.
 - **Colour:** a pale sky page, white rounded cards with hairline borders, royal blue `#0a5bc4` pill buttons, navy `#13243a` text and a deep navy `#0b1b33` footer with gold column heads.
 - **Header and footer:** the site's navy announcement bar, floating white pill header (Services, Resources, Interactive tests, The app, About, Contact, Book Consultation) and footer columns. Every header and footer link points to goravgupta.com, so the page works standalone and drops straight into the site.
 - **Phone widths:** a menu sheet under the pill and a fixed bottom bar with Book consultation and Get the app.
-- **The logo's hands in 3D:** retuned from indigo to the site's royal blue.
 
-Sections: hero, everyday care (check in, journal, sleep, breathe), consultations, learn and assess, caregivers and SOS, privacy and security, download, FAQ and footer.
+Sections (16 Dec 2026 review): hero, consultations (three steps and a call to the care team), caregivers with SOS (orbit animation with a highlight anchored to the permission rows), check-ins (mood, journal, sleep, breathe), learning library and assessments, FAQ, a compact download block and footer. The decorative 3D hands and the separate SOS and privacy sections were removed. `review/compare.html` is a review-only board and is kept out of deployment by `.vercelignore`.
 
-Every screen and recording comes from the app itself (test accounts and sample data). Nothing is mocked up, and the copy makes no medical claims beyond the app's own words. The page carries no phone numbers, addresses or messaging links from the site.
+Every screen and recording comes from the app itself, captured from a complete demo account. Nothing is mocked up, and the copy makes no medical claims beyond the app's own words. The only phone number is the care-team call link in Consultations, which must be confirmed before release.
 
 ## Stack
 
 - Static HTML, CSS and a small vanilla script (`js/main.js`): the menu, reveal on scroll, and recordings that play only while on screen.
-- The 3D hands (`js/hands.js`) are drawn with [three.js](https://threejs.org) (MIT), bundled down to the parts used. The source is in `tools/hands/`; rebuild with `npm i --no-save three@0.187.0 esbuild && node tools/hands/build.mjs`. The hands lower their resolution on slow devices and draw only on change where there is no GPU or with reduced motion. Without WebGL a flat drawing of the hands shows instead.
+- Pause and resume: a button in Check-ins stops every loop and recording on the page. The breathing square takes its timing from the recording, so the two always show the same step.
 - Recordings ship as H.264 MP4 with a VP9 WebM fallback and WebP posters.
 
 ## Accessibility and fallbacks
 
-- With `prefers-reduced-motion`, nothing moves: no reveals, recordings stay on their poster frame, and the hands rest still.
+- With `prefers-reduced-motion`, nothing moves: no reveals, and recordings stay on their poster frame.
 - Without JavaScript, all content shows in the same layout.
 - Semantic landmarks, one `h1`, real lists, keyboard-reachable navigation and FAQ, visible focus, and `aria-hidden` on decoration.
 - No horizontal scrolling at 360, 390, 768, 1280, 1440 or 1920 pixels wide.
