@@ -40,7 +40,7 @@ Then open http://localhost:8080.
 
 Import this repository into Vercel as a new project. Framework preset: **Other**. No build command, output directory is the repository root. `vercel.json` sets security headers (including a strict Content-Security-Policy) and long caching for media and fonts.
 
-The production URL, https://tulasi-app-launch-v2-gg.vercel.app/, is set in `index.html`, `robots.txt` and `sitemap.xml`.
+The production URL, https://version2ofversion2.vercel.app/, is set in `index.html`, `robots.txt` and `sitemap.xml`.
 
 ## Store links
 

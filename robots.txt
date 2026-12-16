@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tulasi-app-launch-v2-gg.vercel.app/sitemap.xml
+Sitemap: https://version2ofversion2.vercel.app/sitemap.xml
