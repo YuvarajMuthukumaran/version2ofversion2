@@ -106,7 +106,7 @@
     frame();
 
     // The hero phone leans toward the cursor, on devices with a mouse
-    const phone = document.querySelector('.hv .phone');
+    const phone = document.querySelector('.hv .phone-hero');
     if (phone && hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       let tx = 0, ty = 0, cx = 0, cy = 0, run = false;
       const loop = () => {
@@ -236,7 +236,7 @@
         // On phones the header steps aside while the section holds, so the held screen gets the full height.
         navh = small.matches || !nav ? 0 : Math.max(0, parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
         bk2.style.setProperty('--navh', navh + 'px');
-        const max = small.matches ? Math.min(300, window.innerWidth * .7) : 312;
+        const max = small.matches ? Math.min(300, window.innerWidth * .7) : 296;
         let pw = max;
         for (let n = 0; n < 2; n++) {
           bk2.style.setProperty('--pw', pw + 'px');

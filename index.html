@@ -33,8 +33,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-500.woff2" crossorigin>
   <link rel="preload" as="image" href="/media/screens/home.webp" imagesrcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" imagesizes="(min-width: 901px) 300px, 240px" fetchpriority="high">
   <script src="/js/boot.js?v=5529856012"></script>
-  <link rel="stylesheet" href="/css/site.css?v=7f09c5fdb6">
-  <script defer src="/js/main.js?v=00dc9fc059"></script>
+  <link rel="stylesheet" href="/css/site.css?v=0fce1440b6">
+  <script defer src="/js/main.js?v=579881ac39"></script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -124,16 +124,18 @@
       </div>
     </div>
     <div class="hero-visual" data-in>
-      <div class="hv">
+      <div class="hv hv3">
         <div class="phone phone-hero"><div class="phone-screen"><img src="/media/screens/home.webp" srcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" sizes="(min-width: 901px) 300px, 240px" alt="The app’s home screen: a daily mood check-in with mood, sleep and weight summaries, today’s plan and your care team" width="640" height="1436" fetchpriority="high" decoding="async"></div></div>
+        <div class="phone hv-side hv-l"><div class="phone-screen"><img src="/media/screens/doc-list.webp" srcset="/media/screens/doc-list-320.webp 320w, /media/screens/doc-list-480.webp 480w, /media/screens/doc-list.webp 640w" sizes="(min-width: 901px) 230px, 160px" width="640" height="1436" alt="Find a doctor in the app: a search field, filters for all doctors, psychiatrists and psychology, and a list of doctors" loading="lazy" decoding="async"></div></div>
+        <div class="phone hv-side hv-r"><div class="phone-screen"><img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 901px) 230px, 160px" width="640" height="1436" alt="The For you tab of the library: resources from your care team, quick support exercises and resources chosen for you" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
   </div>
   <ul class="hero-index" aria-label="What’s in the app">
-    <li><a href="#everyday"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Everyday tools</b><small>Mood, journal, sleep, breathing</small></span></a></li>
+    <li><a href="#everyday"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Everyday tools</b><small>Mood, journal, sleep, your plan</small></span></a></li>
     <li><a href="#consult"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span><b>Consultations</b><small>Find, get to know and book a doctor</small></span></a></li>
     <li><a href="#care"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><b>Caregivers</b><small>Someone you trust, and SOS</small></span></a></li>
-    <li><a href="#learn"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Learning</b><small>Your library and assessments</small></span></a></li>
+    <li><a href="#learn"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span><b>Learning</b><small>Library, assessments, quick support</small></span></a></li>
   </ul>
   </div>
 </section>
@@ -179,14 +181,14 @@
           <div class="phone"><div class="phone-screen"><img src="/media/screens/sleep.webp" srcset="/media/screens/sleep-320.webp 320w, /media/screens/sleep-480.webp 480w, /media/screens/sleep.webp 640w" sizes="(min-width: 1101px) 216px, 220px" width="640" height="1436" alt="The sleep check-in: a clock with the moon at 10 PM and the sun at 8 AM, 10 hours of sleep" loading="lazy" decoding="async"></div></div>
         </div>
       </article>
-      <article class="tool t-breath" data-rv aria-labelledby="t4">
+      <article class="tool t-plan" data-rv aria-labelledby="t4">
         <div class="tool-copy">
-          <p class="tag">Breathe</p>
-          <h3 id="t4" class="h3">Slow down.</h3>
-          <p>A guided breathing exercise for when everything feels too fast. Breathe in for four, hold for four, out for four, hold for four.</p>
+          <p class="tag">Plan</p>
+          <h3 id="t4" class="h3">Today’s plan.</h3>
+          <p>See what’s on your plan for today, such as a sleep diary at 7:30 AM.</p>
         </div>
         <div class="tool-media">
-          <div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div>
+          <div class="phone"><div class="phone-screen"><img src="/media/screens/home.webp" srcset="/media/screens/home-320.webp 320w, /media/screens/home-480.webp 480w, /media/screens/home.webp 640w" sizes="(min-width: 1101px) 216px, 220px" width="640" height="1436" alt="The home screen, with Today’s Plan showing a sleep diary at 7:30 AM" loading="lazy" decoding="async"></div><span class="plan-lift" aria-hidden="true"><i></i></span></div>
         </div>
       </article>
     </div>
@@ -306,21 +308,25 @@
       <h2 id="learn-t" class="h2">Learn at your own pace.</h2>
       <p class="sub">Find articles, audio and exercises chosen based on your needs and trends, plus anything your care team shares with you.</p>
     </header>
-    <div class="lib-duo">
-      <figure class="lib-shot" data-rv>
-        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-foryou.webp" srcset="/media/screens/lib-foryou-320.webp 320w, /media/screens/lib-foryou-480.webp 480w, /media/screens/lib-foryou.webp 640w" sizes="(min-width: 1101px) 250px, (min-width: 641px) 230px, 240px" width="640" height="1436" alt="The For you tab: resources from your care team, quick support exercises and resources chosen for you based on your mood, sessions and goals" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Chosen for you</b>The ‘For You’ tab opens with recommendations designed specifically for you by your care team.</figcaption>
-      </figure>
-      <figure class="lib-shot" data-rv>
-        <div class="phone"><div class="phone-screen"><img src="/media/screens/lib-full.webp" srcset="/media/screens/lib-full-320.webp 320w, /media/screens/lib-full-480.webp 480w, /media/screens/lib-full.webp 640w" sizes="(min-width: 1101px) 250px, (min-width: 641px) 230px, 240px" width="640" height="1436" alt="The full resource library filtered to Understanding Mental Health, listing articles on bipolar disorder, depression, mindfulness, OCD and more" loading="lazy" decoding="async"></div></div>
-        <figcaption><b>Full library</b>Browse articles, audio, exercises and videos, and filter by topic or type.</figcaption>
-      </figure>
-      <article class="assess" data-rv aria-labelledby="as-t">
+    <div class="lrn3">
+      <article class="lrn" data-rv aria-labelledby="lr1">
+        <p class="tag">Learn</p>
+        <h3 id="lr1" class="h3">Full library</h3>
+        <p>Browse articles, audio, exercises and videos, and filter by topic or type. The ‘For You’ tab opens with recommendations designed specifically for you by your care team.</p>
+        <div class="lrn-media"><div class="phone"><div class="phone-screen"><img src="/media/screens/lib-full.webp" srcset="/media/screens/lib-full-320.webp 320w, /media/screens/lib-full-480.webp 480w, /media/screens/lib-full.webp 640w" sizes="(min-width: 1101px) 236px, 230px" width="640" height="1436" alt="The full resource library filtered to Understanding Mental Health, listing articles on bipolar disorder, depression, mindfulness, OCD and more" loading="lazy" decoding="async"></div></div></div>
+      </article>
+      <article class="lrn" data-rv aria-labelledby="as-t">
         <p class="tag">Assessments</p>
         <h3 id="as-t" class="h3">Well-known questionnaires, whenever you’re ready.</h3>
         <p>Short, standardised check-ins such as PHQ-9 and GAD-7 that your care team uses to follow how you’re doing.</p>
         <p class="note-sm">An assessment is a screening tool your care team uses alongside their clinical judgement. It doesn’t diagnose anything on its own.</p>
-        <div class="assess-mini"><div class="phone"><div class="phone-screen"><img src="/media/screens/assess-list.webp" srcset="/media/screens/assess-list-320.webp 320w, /media/screens/assess-list-480.webp 480w, /media/screens/assess-list.webp 640w" sizes="200px" width="640" height="1436" alt="The Assessments screen listing PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO) and more" loading="lazy" decoding="async"></div></div></div>
+        <div class="lrn-media"><div class="phone"><div class="phone-screen"><img src="/media/screens/assess-list.webp" srcset="/media/screens/assess-list-320.webp 320w, /media/screens/assess-list-480.webp 480w, /media/screens/assess-list.webp 640w" sizes="(min-width: 1101px) 236px, 230px" width="640" height="1436" alt="The Assessments screen listing PHQ-9, GAD-7, Sleep Troubles (ISI), Drinking Habits (AUDIT-C), Everyday Wellbeing (WHO) and more" loading="lazy" decoding="async"></div></div></div>
+      </article>
+      <article class="lrn" data-rv aria-labelledby="lr3">
+        <p class="tag">Quick support</p>
+        <h3 id="lr3" class="h3">Slow down.</h3>
+        <p>A guided breathing exercise for when everything feels too fast. Breathe in for four, hold for four, out for four, hold for four.</p>
+        <div class="lrn-media"><div class="phone"><div class="phone-screen"><video muted loop playsinline preload="metadata" poster="/media/rec/breath.webp" data-play aria-label="Silent recording of one full box-breathing cycle in the app: breathe in, hold, breathe out, hold, four counts each"><source src="/media/rec/breath.mp4" type="video/mp4"><source src="/media/rec/breath.webm" type="video/webm"></video></div></div></div>
       </article>
     </div>
   </div>
