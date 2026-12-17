@@ -1196,3 +1196,9 @@ html.motion { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .bk2-swipe i { animation: none !important; }
 }
+
+/* Writer copy: second line in learning cards */
+.lrn > p.lrn-more { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.lrn > p.lrn-more b { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .lrn > p.lrn-more { font-size: 14px; } }
+.hero-by { text-wrap: balance; }
