@@ -1,17 +1,45 @@
 /* Tulasi Healthcare app launch, v2: menu, word-by-word headlines, reveals, loops that rest off screen, scroll depth, the hero tilt, videos that play only while seen. */
 (() => {
-  // Add the store URLs here once the app is public. Until then the badges point to the download section.
-  const STORE_LINKS = { 'app-store': '', 'google-play': '' };
+  // App store switch. Each store shows a "Coming soon" button until it is live.
+  // At launch: set live to true and paste the store URL. Nothing else needs to change.
+  const STORES = {
+    'app-store': { live: false, url: '' },
+    'google-play': { live: false, url: '' }
+  };
   const root = document.documentElement;
   const motion = root.classList.contains('motion');
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   window.__tulasi = true;
   if ((navigator.hardwareConcurrency || 8) <= 4 && (navigator.deviceMemory || 8) <= 4) root.classList.add('lite');
 
+  // Live stores get their official badge text and icon back; the rest stay "Coming soon" (no link, aria-disabled).
+  const STORE_BADGE = {
+    'app-store': { pre: 'Download on the', name: 'App Store', icon: '#i-apple' },
+    'google-play': { pre: 'Get it on', name: 'Google Play', icon: '#i-play' }
+  };
   document.querySelectorAll('[data-store]').forEach(a => {
-    const url = STORE_LINKS[a.dataset.store];
-    if (url) { a.href = url; a.rel = 'noopener'; }
+    const cfg = STORES[a.dataset.store], badge = STORE_BADGE[a.dataset.store];
+    if (!cfg || !badge || !cfg.live || !cfg.url) return;
+    a.className = 'store';
+    a.href = cfg.url; a.rel = 'noopener';
+    ['role', 'aria-disabled', 'aria-label'].forEach(n => a.removeAttribute(n));
+    a.innerHTML = `<svg class="ico" aria-hidden="true"><use href="${badge.icon}"/></svg><span><small>${badge.pre}</small><b>${badge.name}</b></span>`;
   });
+  // Coming soon: a soft light follows the cursor across the metal (mouse only).
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.store.is-soon').forEach(el => {
+      let raf = 0;
+      el.addEventListener('pointermove', e => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    });
+  }
 
   // Menu
   const toggle = document.querySelector('.nav-toggle');
